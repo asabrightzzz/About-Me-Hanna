@@ -59,7 +59,6 @@ const Footer = () => {
     { name: "LinkedIn", icon: <FaLinkedin />, link: "https://www.linkedin.com/in/hanna-maria-lim", color: "hover:text-blue-500" },
     { name: "GitHub", icon: <FaGithub />, link: "https://github.com/asabrightzzz", color: "hover:text-gray-400" },
     { name: "Instagram", icon: <FaInstagram />, link: "https://www.instagram.com/asabright_/", color: "hover:text-pink-500" },
-    { name: "CV", icon: <FaFileDownload />, link: "/.pdf", color: "hover:text-[#18c8ff]" },
   ];
 
   return (
