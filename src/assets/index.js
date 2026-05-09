@@ -35,6 +35,11 @@ import gitar from "./gitar.jpg";
 import pengurus from "./pengurus31.jpg";
 import pameranitec from "./pameranitec.jpg";
 import dnd from "./dnd.jpg";
+import metbank from "./metbank.jpeg";
+import gambar4 from "./gambar4.jpg";
+import miles from "./miles.png";
+import ospek from "./ospek.png";
+import webmetlen from "./webmetlen.png";
 
 import css from "./tech/css.png";
 import docker from "./tech/docker.png";
@@ -123,4 +128,9 @@ export {
   pengurus,
   pameranitec,
   dnd,
+  metbank, 
+  gambar4,
+  miles,
+  ospek,
+  webmetlen
 };

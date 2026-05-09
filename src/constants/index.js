@@ -53,6 +53,11 @@ import {
   piano,
   gitar,
   menang,
+  metbank,
+  gambar4,
+  miles,
+  ospek,
+  webmetlen
 } from "../assets";
 
 export const navLinks = [
@@ -97,6 +102,46 @@ const projects = [
     tags: [{ name: "flutter", color: "blue-text-gradient" }, { name: "SQlite", color: "blue-text-gradient" }],
     image: kelolaku,
     source_code_link: "https://github.com/asabrightzzz/KelolaKu",
+    category: "tech",
+  },
+  {
+    name: "Pillo Hotel Booking System",
+    description: "An Admin panel for booking hotel rooms.",
+    tags: [{ name: "Laravel", color: "blue-text-gradient" }, { name: "Mysql", color: "blue-text-gradient" }],
+    image: gambar4,
+    source_code_link: "https://drive.google.com/drive/folders/1DvjEmFAI3ZfFiapze2tuKT-_4y7PYyQ-?usp=drive_link",
+    category: "tech",
+  },
+  {
+    name: "Metschoo Bank",
+    description: "A Admin Dashboard for managing financial transactions.",
+    tags: [{ name: "react js", color: "blue-text-gradient" }, { name: "PostgreSQL", color: "blue-text-gradient" }, { name: "Express.js", color: "blue-text-gradient" }, { name: "Supabase", color: "blue-text-gradient" }],
+    image: metbank,
+    source_code_link: "https://drive.google.com/drive/folders/1YhmO9ww6QNQLQBEUcd1auHdQZtAZEX5u?usp=drive_link",
+    category: "tech",
+  },
+  {
+    name: "Website SMK Pariwisata Metland",
+    description: "A website for showcasing the SMK Pariwisata Metland school.",
+    tags: [{ name: "React.js", color: "blue-text-gradient" }, { name: "Laravel", color: "blue-text-gradient" }, { name: "Tailwind CSS", color: "blue-text-gradient" }],
+    image: webmetlen,
+    source_code_link: "https://drive.google.com/drive/folders/1lkfnu1PJYw_cA40OGeiaVXq4Ofc9qgde?usp=drive_link",
+    category: "tech",
+  },
+  {
+    name: "MILES UI/UX Design",
+    description: "A UI/UX design project for the Learning Monitoring Student.",
+    tags: [{ name: "Figma", color: "blue-text-gradient" }],
+    image: miles,
+    source_code_link: "https://drive.google.com/drive/folders/1nQqbpaAk5VgK8DiQHlP_Bd44TxiSvMDZ?usp=drive_link",
+    category: "tech",
+  },
+  {
+    name: "Website OSIS & MPK SMK Pariwisata Metland",
+    description: "A website for showcasing the OSIS and MPK activities at SMK Pariwisata Metland.",
+    tags: [{ name: "Vue.js", color: "blue-text-gradient" }, { name: "Laravel", color: "blue-text-gradient" }, { name: "Tailwind CSS", color: "blue-text-gradient" }],
+    image: ospek,
+    source_code_link: "https://drive.google.com/drive/folders/1LOwPU-FSlJ5Tr1iGPKh5gUdG1wI7SeYh?usp=drive_link",
     category: "tech",
   },
   {
