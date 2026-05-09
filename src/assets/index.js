@@ -5,23 +5,26 @@ import instagram from "./instagram-icon.png";
 import menu from "./menu.svg";
 import close from "./close.svg";
 import project1 from "./project1.png";
-import project2 from "./project2.png";
+import river from "./Kazukigendouchallangepalettenow.jpeg";
 import track1 from "./music/instrumental_hm.mp3";
 import track2 from "./music/LAWP.mp3";
 import music from "./music.png";
 import docs1 from "./docs1.jpg";
-import cert1 from "./cert1.jpg";
+import cert1 from "./cert1.png";
 import cert2 from "./cert2.jpg"; 
+import cert3 from "./cert3.jpeg"; 
 import ketua from "./ketua.jpeg";
 import pubspik from "./pubspik.jpg";
 import juara1 from "./juara1.jpg";
 import kemblok from "./kemblok.jpg";
 import kelolaku from "./kelolaku.png";
-import kaiser from "./kaiser.png";
-import suisei from "./suisei.png";
-import nanami from "./nanami.png";
-import wirth from "./wirth.png";
-import merdeka from "./merdeka.png";
+import kaiser from "./kaise.jpeg";
+import suisei from "./suisei.jpeg";
+import nanami from "./NANAMINnow.jpeg";
+import wirth from "./nowatermarkwirthmad.jpeg";
+import merdeka from "./merdeka.jpeg";
+import leon from "./leonnnnn.jpeg";
+import trialclass from "./trialclass.jpeg";
 
 import css from "./tech/css.png";
 import docker from "./tech/docker.png";
@@ -45,6 +48,7 @@ import laravel from "./tech/laravel.png";
 import flutter from "./tech/flutter.png";
 import posgresql from "./tech/posgresql.png";
 import arduino from "./tech/arduino.png";
+import drive from "./tech/drive.png";
 
 
 
@@ -66,7 +70,7 @@ export {
   tailwind,
   threejs,
   project1, 
-  project2,
+  river,
   track1,
   music,
   medibang,
@@ -85,6 +89,7 @@ export {
   docs1,
   cert1,
   cert2,
+  cert3,
   ketua,
   kemblok,
   pubspik,
@@ -94,5 +99,8 @@ export {
   nanami,
   suisei,
   wirth,
-  merdeka
+  merdeka,
+  leon,
+  trialclass,
+  drive
 };

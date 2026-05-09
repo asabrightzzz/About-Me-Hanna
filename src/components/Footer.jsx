@@ -62,7 +62,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="w-full pt-12 pb-8 overflow-hidden relative z-30">
+    <footer className="w-full pt-12 pb-8 overflow-hidden relative z-10">
       <div className="flex flex-col lg:flex-row gap-10 items-start justify-between">
         
         {/* Inbox / Contact Form */}

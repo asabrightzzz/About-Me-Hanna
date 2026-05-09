@@ -10,7 +10,7 @@ import {
   docker,
   threejs,
   project1,
-  project2,
+  river,
   track1,
   music,
   medibang,
@@ -39,6 +39,10 @@ import {
   nanami,
   suisei,
   kaiser,
+  cert3,
+  leon,
+  drive,
+  trialclass,
 } from "../assets";
 
 export const navLinks = [
@@ -89,7 +93,7 @@ const projects = [
     name: "River",
     description: "A series of digital artworks inspired by river and ocean.",
     tags: [{ name: "OCs", color: "pink-text-gradient" }],
-    image: project2,
+    image: river,
     source_code_link: "https://www.instagram.com/p/CwfoNImRJ4e/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
     category: "creative",
   },
@@ -131,6 +135,14 @@ const projects = [
     tags: [{ name: "JJK", color: "pink-text-gradient" }],
     image: nanami,
     source_code_link: "https://www.instagram.com/p/CfCG2OWPoGh/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    category: "creative",
+  },
+  {
+    name: "Leon",
+    description: "Fanart of Leon from Resident Evil.",
+    tags: [{ name: "RE", color: "pink-text-gradient" }],
+    image: leon,
+    source_code_link: "https://www.instagram.com/p/DYALAngD7xD/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
     category: "creative",
   },
   {
@@ -210,12 +222,17 @@ const documentations = [
     caption: "Documentation of the 1st place winner of the UI/UX Design Trilogi Competition.",
     image: juara1,
   },
+  {
+    title: "Trial Class UI/UX Design Teaching",
+    caption: "Documentation of the trial class for UI/UX Design.",
+    image: trialclass,
+  },
 ];
 
 const certificates = [
   { name: "1st Place UI/UX Design Trilogi Competition", image: cert1 },
   { name: "2nd Place UI/UX Design Jendral Achmad Yani University Competition", image: cert2 },
-  { name: "3rd Place Website Development SMK Pariwisata Metland Competition", image: ""},
+  { name: "3rd Place Website Development SMK Pariwisata Metland Competition", image: cert3},
 ];
 
 

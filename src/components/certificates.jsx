@@ -17,7 +17,6 @@ const CertificateCard = ({ index, name, image, issuer, date, description, setSel
         src={image}
         alt={name}
         className="w-full h-full object-cover rounded-2xl"
-        referrerPolicy="no-referrer"
       />
       <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl">
         <div className="bg-black/60 backdrop-blur-sm p-3 rounded-full">
@@ -79,7 +78,7 @@ const Certificates = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 md:p-10"
+            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 md:p-10"
             onClick={() => setSelectedCert(null)}
           >
             <motion.div
@@ -92,7 +91,7 @@ const Certificates = () => {
             >
               {/* Close Button */}
               <button
-                className="fixed top-5 right-5 z-[10000] bg-white/10 hover:bg-[#18c8ff] text-white p-3 rounded-full transition-all backdrop-blur-md border border-white/20"
+                className="fixed top-5 right-5 z-[100002] bg-white/10 hover:bg-[#18c8ff] text-white p-3 rounded-full transition-all backdrop-blur-md border border-white/20"
                 onClick={() => setSelectedCert(null)}
               >
                 <span className="text-xl font-bold text-white">✕</span>
@@ -102,7 +101,6 @@ const Certificates = () => {
                 src={selectedCert.image}
                 alt={selectedCert.name}
                 className="w-full h-auto max-h-[70vh] object-contain rounded-2xl shadow-[0_0_50px_rgba(24,200,255,0.2)] border border-white/10"
-                referrerPolicy="no-referrer"
               />
               
               <div className="mt-8 text-center px-4 pb-10">
