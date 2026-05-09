@@ -17,6 +17,7 @@ const CertificateCard = ({ index, name, image, issuer, date, description, setSel
         src={image}
         alt={name}
         className="w-full h-full object-cover rounded-2xl"
+        referrerPolicy="no-referrer"
       />
       <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl">
         <div className="bg-black/60 backdrop-blur-sm p-3 rounded-full">
@@ -35,7 +36,6 @@ const CertificateCard = ({ index, name, image, issuer, date, description, setSel
 const Certificates = () => {
   const [selectedCert, setSelectedCert] = useState(null);
 
-  // Sinkronisasi dengan Navbar (Sama seperti di Works)
   useEffect(() => {
     const isZoomed = !!selectedCert;
     const event = new CustomEvent("creativeZoom", { 
@@ -102,6 +102,7 @@ const Certificates = () => {
                 src={selectedCert.image}
                 alt={selectedCert.name}
                 className="w-full h-auto max-h-[70vh] object-contain rounded-2xl shadow-[0_0_50px_rgba(24,200,255,0.2)] border border-white/10"
+                referrerPolicy="no-referrer"
               />
               
               <div className="mt-8 text-center px-4 pb-10">
