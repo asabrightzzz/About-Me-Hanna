@@ -12,6 +12,8 @@ const workStyles = [
   { title: "Multidisciplinary", icon: "🎨" },
   { title: "Teamwork", icon: "🤝" },
   { title: "Critical Thinking", icon: "🧠" },
+  { title: "Leadership", icon: "👑" },
+  { title: "Adaptable", icon: "🔄" },
 ];
 
 const ServiceCard = ({ index, title, icon }) => (

@@ -25,6 +25,16 @@ import wirth from "./nowatermarkwirthmad.jpeg";
 import merdeka from "./merdeka.jpeg";
 import leon from "./leonnnnn.jpeg";
 import trialclass from "./trialclass.jpeg";
+import certmpk from "./appreciatempk.jpg";
+import dndcert from "./judges.jpg";
+import linguisticcert from "./linguistic.jpg";
+import interpersonacert from "./interpersonal.jpg";
+import menang from "./menangmetlen.jpg";
+import piano from "./piano.jpg";
+import gitar from "./gitar.jpg";
+import pengurus from "./pengurus31.jpg";
+import pameranitec from "./pameranitec.jpg";
+import dnd from "./dnd.jpg";
 
 import css from "./tech/css.png";
 import docker from "./tech/docker.png";
@@ -102,5 +112,15 @@ export {
   merdeka,
   leon,
   trialclass,
-  drive
+  certmpk,
+  dndcert,
+  linguisticcert,
+  interpersonacert,
+  drive,
+  menang,
+  piano,
+  gitar,
+  pengurus,
+  pameranitec,
+  dnd,
 };

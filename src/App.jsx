@@ -1,7 +1,7 @@
 import { BrowserRouter } from "react-router-dom";
 import {
   About,
-  Experience,
+  Expertise,
   Documentations,
   Certificates,
   Hero,
@@ -20,7 +20,7 @@ const App = () => {
           <Hero />
         </div>
         <About />
-        <Experience />
+        <Expertise />
         <Works />
         <Tech />
         <Documentations />

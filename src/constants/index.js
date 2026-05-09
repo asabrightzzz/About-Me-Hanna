@@ -43,6 +43,16 @@ import {
   leon,
   drive,
   trialclass,
+  certmpk,
+  dndcert,
+  linguisticcert,
+  interpersonacert,
+  dnd,
+  pameranitec,
+  pengurus,
+  piano,
+  gitar,
+  menang,
 } from "../assets";
 
 export const navLinks = [
@@ -51,8 +61,8 @@ export const navLinks = [
     title: "About",
   },
   {
-    id: "experience",
-    title: "Experience",
+    id: "expertise",
+    title: "Expertise",
   },
   {
     id: "works",
@@ -227,12 +237,46 @@ const documentations = [
     caption: "Documentation of the trial class for UI/UX Design.",
     image: trialclass,
   },
+  {
+    title: "being a judge of D&D Competition",
+    caption: "getting the appreciation certificate for being a judge of D&D Competition.",
+    image: dnd,
+  },
+  {
+    title: "winning the 3rd place of the website development competition",
+    caption: "Documentation of winning the 3rd place of the website development competition at SMK Pariwisata Metland.",
+    image: menang,
+  },
+  {
+    title: "playing piano for extracurricular activity",
+    caption: "Documentation of playing piano.",
+    image: piano,
+  },
+  {
+    title: "playing guitar for extracurricular activity",
+    caption: "Documentation of playing guitar.",
+    image: gitar,
+  },
+  {
+    title: "ITEC organization Comittee",
+    caption: "Documentation of committee and support member of ITEC organization.",
+    image: pengurus,
+  },
+  {
+    title: "ITEC Organization Exhibition",
+    caption: "Documentation of the ITEC organization's exhibition activities.",
+    image: pameranitec,
+  },
 ];
 
 const certificates = [
   { name: "1st Place UI/UX Design Trilogi Competition", image: cert1 },
   { name: "2nd Place UI/UX Design Jendral Achmad Yani University Competition", image: cert2 },
   { name: "3rd Place Website Development SMK Pariwisata Metland Competition", image: cert3},
+  { name: "Appreciation Certificate of being a part of the Organization", image: certmpk},
+  { name: "Appreciation Certificate as a judge of D&D Competition", image: dndcert},
+  { name: "Linguistic Skills Certificate among class peers", image: linguisticcert},
+  { name: "Interpersonal Skills Certificate among class peers", image: interpersonacert},
 ];
 
 
