@@ -53,7 +53,7 @@ const Row = ({ items, reverse }) => {
       >
         {items.map((t) => (
           <div key={t.name} data-cursor="art" className="group relative shrink-0">
-            <div className="ticks grid h-[84px] w-[84px] place-items-center bg-[#171a27]/70 backdrop-blur transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-[#232a47]">
+            <div className="ticks grid h-[84px] w-[84px] place-items-center tile-surface backdrop-blur transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-[var(--c-form)]">
               <img src={t.icon} alt={t.name} className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-110" />
             </div>
             <span className="pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100">

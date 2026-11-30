@@ -1,19 +1,25 @@
 import React, { useRef, useState } from "react";
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { Slide, RevealTitle } from "./ui";
 import myPhoto from "../assets/hannuy.jpeg";
 
 const workStyles = [
-  { title: "Fast Learner", icon: "🚀" },
-  { title: "Multidisciplinary", icon: "🎨" },
-  { title: "Teamwork", icon: "🤝" },
-  { title: "Critical Thinking", icon: "🧠" },
-  { title: "Leadership", icon: "👑" },
-  { title: "Adaptable", icon: "🔄" },
+  { title: "Fast Learner" },
+  { title: "Multidisciplinary" },
+  { title: "Teamwork" },
+  { title: "Critical Thinking" },
+  { title: "Leadership" },
+  { title: "Adaptable" },
 ];
 
 const P1 =
-  "I'm a full-stack developer who also edits video, produces music, and draws — not as side hobbies, but as one practice. Writing a clean function and mixing a clean track ask for the same thing: knowing exactly what to cut.";
+  "I'm a full-stack developer who also edits video, produces music, and draws not as side hobbies, but as one practice. Writing a clean function and mixing a clean track ask for the same thing: knowing exactly what to cut.";
 const P2 =
   "Day to day that means shipping web products end-to-end, cutting and grading footage, designing graphics, engineering sound in the studio, and occasionally building the game those pieces all belong in.";
 
@@ -22,7 +28,10 @@ const Word = ({ w, i, n, p, strong }) => {
   const u = useTransform(p, [i / n, Math.min(1, (i + 3) / n)], [0, 1]);
   return (
     <span className="relative inline-block">
-      <motion.span style={{ opacity: o }} className={strong ? "font-semibold text-white" : ""}>
+      <motion.span
+        style={{ opacity: o }}
+        className={strong ? "font-semibold text-white" : ""}
+      >
         {w}&nbsp;
       </motion.span>
       {strong && (
@@ -39,12 +48,25 @@ const Word = ({ w, i, n, p, strong }) => {
 // Words light up as you scroll past them, so the paragraph reads itself in.
 const ScrubText = ({ text, strong = [] }) => {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.88", "end 0.5"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.88", "end 0.5"],
+  });
   const words = text.split(" ");
   return (
-    <p ref={ref} className="text-[16px] leading-[1.75] text-white/90 sm:text-[17px]">
+    <p
+      ref={ref}
+      className="text-[16px] leading-[1.75] text-white/90 sm:text-[17px]"
+    >
       {words.map((w, i) => (
-        <Word key={i} w={w} i={i} n={words.length} p={scrollYProgress} strong={strong.includes(w.replace(/[.,]/g, ""))} />
+        <Word
+          key={i}
+          w={w}
+          i={i}
+          n={words.length}
+          p={scrollYProgress}
+          strong={strong.includes(w.replace(/[.,]/g, ""))}
+        />
       ))}
     </p>
   );
@@ -52,13 +74,23 @@ const ScrubText = ({ text, strong = [] }) => {
 
 // Photo frame with a "design tool" crosshair that follows the pointer.
 const PhotoFrame = () => {
-  const mx = useMotionValue(0.5), my = useMotionValue(0.5);
+  const mx = useMotionValue(0.5),
+    my = useMotionValue(0.5);
   const [hover, setHover] = useState(false);
-  const rx = useSpring(useTransform(my, [0, 1], [5, -5]), { stiffness: 120, damping: 16 });
-  const ry = useSpring(useTransform(mx, [0, 1], [-7, 7]), { stiffness: 120, damping: 16 });
+  const rx = useSpring(useTransform(my, [0, 1], [5, -5]), {
+    stiffness: 120,
+    damping: 16,
+  });
+  const ry = useSpring(useTransform(mx, [0, 1], [-7, 7]), {
+    stiffness: 120,
+    damping: 16,
+  });
   const lx = useTransform(mx, (v) => `${v * 100}%`);
   const ly = useTransform(my, (v) => `${v * 100}%`);
-  const coord = useTransform([mx, my], ([a, b]) => `x ${Math.round(a * 1000)} · y ${Math.round(b * 1000)}`);
+  const coord = useTransform(
+    [mx, my],
+    ([a, b]) => `x ${Math.round(a * 1000)} · y ${Math.round(b * 1000)}`,
+  );
 
   return (
     <motion.div
@@ -69,8 +101,12 @@ const PhotoFrame = () => {
       className="relative w-[min(82vw,380px)]"
     >
       <div className="mb-3 flex items-center justify-between">
-        <span className="bg-white px-3 py-1 font-mono text-[11px] text-[#171a27]">Hanna Maria | Bio</span>
-        <span className="font-mono text-[11px] text-[var(--ink-dim)]">Bogor, Indonesia</span>
+        <span className="bg-white px-3 py-1 font-mono text-[11px] text-[color:var(--c-base)]">
+          Hanna Maria | Bio
+        </span>
+        <span className="font-mono text-[11px] text-[var(--ink-dim)]">
+          Bogor, Indonesia
+        </span>
       </div>
       <motion.div
         data-cursor="art"
@@ -94,10 +130,24 @@ const PhotoFrame = () => {
             alt="Hanna Maria"
             className={`h-full w-full object-cover transition-all duration-700 ${hover ? "scale-100 grayscale-0" : "scale-105 grayscale-[60%]"}`}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#171a27]/70 via-transparent to-transparent" />
-          <motion.span style={{ left: lx }} className={`absolute top-0 h-full w-px bg-white/50 transition-opacity ${hover ? "opacity-100" : "opacity-0"}`} />
-          <motion.span style={{ top: ly }} className={`absolute left-0 h-px w-full bg-white/50 transition-opacity ${hover ? "opacity-100" : "opacity-0"}`} />
-          <motion.span className={`absolute bottom-10 right-3 bg-black/60 px-2 py-1 font-mono text-[10px] text-white transition-opacity ${hover ? "opacity-100" : "opacity-0"}`}>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to top,color-mix(in srgb,var(--c-base) 70%,transparent),transparent)",
+            }}
+          />
+          <motion.span
+            style={{ left: lx }}
+            className={`absolute top-0 h-full w-px bg-white/50 transition-opacity ${hover ? "opacity-100" : "opacity-0"}`}
+          />
+          <motion.span
+            style={{ top: ly }}
+            className={`absolute left-0 h-px w-full bg-white/50 transition-opacity ${hover ? "opacity-100" : "opacity-0"}`}
+          />
+          <motion.span
+            className={`absolute bottom-10 right-3 bg-black/60 px-2 py-1 font-mono text-[10px] text-white transition-opacity ${hover ? "opacity-100" : "opacity-0"}`}
+          >
             {coord}
           </motion.span>
           <span className="absolute inset-x-0 bottom-3 text-center font-mono text-[12px] tracking-[0.18em] text-white/70">
@@ -119,10 +169,16 @@ const About = () => (
 
         <div>
           <div className="mb-5 flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center border border-[var(--line-strong)] font-mono text-[11px] text-[var(--ink-dim)]">02</span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-dim)]">Introduction</span>
+            <span className="grid h-9 w-9 place-items-center border border-[var(--line-strong)] font-mono text-[11px] text-[var(--ink-dim)]">
+              02
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-dim)]">
+              Introduction
+            </span>
           </div>
-          <RevealTitle className="mb-8 text-[clamp(46px,8vw,110px)] text-white">About me</RevealTitle>
+          <RevealTitle className="mb-8 text-[clamp(46px,8vw,110px)] text-white">
+            About me
+          </RevealTitle>
           <div className="space-y-5">
             <ScrubText text={P1} strong={["full-stack", "developer"]} />
             <ScrubText text={P2} />
@@ -131,7 +187,9 @@ const About = () => (
       </div>
 
       <div className="mt-28 text-center">
-        <p className="mb-8 font-mono text-[12px] uppercase tracking-[0.3em] text-[var(--ink-dim)]">— Work style —</p>
+        <p className="mb-8 font-mono text-[12px] uppercase tracking-[0.3em] text-[var(--ink-dim)]">
+          — Work style —
+        </p>
         <div className="flex flex-wrap justify-center gap-3">
           {workStyles.map((s, i) => (
             <motion.div
@@ -146,14 +204,18 @@ const About = () => (
               transition={{ delay: i * 0.07 }}
               whileHover={{ y: -4, rotate: i % 2 ? 2 : -2 }}
               whileDrag={{ scale: 1.08, zIndex: 20 }}
-              className="flex touch-none items-center gap-3 border border-[var(--line-strong)] bg-[#171a27]/60 px-5 py-3 backdrop-blur"
+              className="flex touch-none items-center gap-3 border border-[var(--line-strong)] btn-surface px-5 py-3 backdrop-blur"
             >
               <span className="text-[20px]">{s.icon}</span>
-              <span className="font-mono text-[12px] tracking-wide text-white">{s.title}</span>
+              <span className="font-mono text-[12px] tracking-wide text-white">
+                {s.title}
+              </span>
             </motion.div>
           ))}
         </div>
-        <p className="mt-5 font-mono text-[10px] text-[var(--ink-dim)]">// they're draggable — they snap back</p>
+        <p className="mt-5 font-mono text-[10px] text-[var(--ink-dim)]">
+          // they're draggable — they snap back
+        </p>
       </div>
     </div>
   </Slide>

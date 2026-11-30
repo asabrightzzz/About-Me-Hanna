@@ -79,7 +79,7 @@ const Navbar = () => {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.55, ease: [0.7, 0, 0.2, 1] }}
-            className="fixed inset-0 z-[48] flex flex-col justify-center gap-2 bg-[#0f1220] px-8"
+            className="fixed inset-0 z-[48] flex flex-col justify-center gap-2 bg-[var(--c-panel)] px-8"
           >
             {LINKS.map(([label, id], i) => (
               <motion.a

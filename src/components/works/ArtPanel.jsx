@@ -19,7 +19,7 @@ const ArtPanel = ({ items }) => {
             transition={{ duration: 0.6, delay: (i % 4) * 0.07 }}
             onClick={() => setOpen(i)}
             data-cursor="art"
-            className="group relative block w-full break-inside-avoid overflow-hidden bg-[#1b2140] text-left"
+            className="group relative block w-full break-inside-avoid overflow-hidden bg-[var(--c-card)] text-left"
           >
             <img src={it.images[0]} alt={it.name} loading="lazy" className="block h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]" />
             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/10 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">

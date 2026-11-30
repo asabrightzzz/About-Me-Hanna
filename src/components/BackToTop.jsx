@@ -50,10 +50,10 @@ const BackToTop = () => {
           onClick={goTop}
           data-cursor="link"
           aria-label="Back to top"
-          className="group fixed bottom-5 right-5 z-[55] flex items-center gap-3 bg-white px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#171a27] shadow-[0_18px_40px_-14px_rgba(0,0,0,.9)] transition-transform hover:-translate-y-1 sm:bottom-8 sm:right-8"
+          className="group fixed bottom-5 right-5 z-[55] flex items-center gap-3 bg-white px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[color:var(--c-base)] shadow-[0_18px_40px_-14px_rgba(0,0,0,.9)] transition-transform hover:-translate-y-1 sm:bottom-8 sm:right-8"
         >
           <span className="hidden sm:inline">Back to top</span>
-          <span className="grid h-5 w-5 place-items-center bg-[#171a27] text-white transition-transform duration-300 group-hover:-translate-y-0.5">
+          <span className="grid h-5 w-5 place-items-center bg-[var(--c-base)] text-white transition-transform duration-300 group-hover:-translate-y-0.5">
             ↑
           </span>
         </motion.button>

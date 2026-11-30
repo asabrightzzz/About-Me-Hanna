@@ -106,7 +106,7 @@ const MusicPanel = ({ items }) => {
               <div
                 onClick={() => setOpen(i)}
                 data-cursor="art"
-                className="relative aspect-square cursor-pointer overflow-hidden bg-[#1b2140] shadow-[0_18px_40px_-18px_rgba(0,0,0,.9)]"
+                className="relative aspect-square cursor-pointer overflow-hidden bg-[var(--c-card)] shadow-[0_18px_40px_-18px_rgba(0,0,0,.9)]"
               >
                 <img src={it.images[0]} alt={it.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <button
@@ -151,7 +151,7 @@ const MusicPanel = ({ items }) => {
               initial={{ y: 40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
-              className="mx-auto flex max-w-3xl items-center gap-4 border border-[var(--line-strong)] bg-[#171a27]/90 p-3 backdrop-blur-xl"
+              className="mx-auto flex max-w-3xl items-center gap-4 border border-[var(--line-strong)] bar-surface p-3 backdrop-blur-xl"
             >
               <img src={track.images[0]} alt="" className="h-12 w-12 shrink-0 object-cover" />
               <div className="hidden w-36 min-w-0 sm:block">
@@ -160,7 +160,7 @@ const MusicPanel = ({ items }) => {
               </div>
               <div className="flex items-center gap-4 text-white">
                 <button onClick={() => step(-1)} aria-label="Previous" data-cursor="link"><FaStepBackward /></button>
-                <button onClick={() => play(cur)} aria-label="Play / pause" data-cursor="link" className="grid h-9 w-9 place-items-center rounded-full bg-white text-[#171a27]">
+                <button onClick={() => play(cur)} aria-label="Play / pause" data-cursor="link" className="grid h-9 w-9 place-items-center rounded-full bg-white text-[color:var(--c-base)]">
                   {playing ? <FaPause size={12} /> : <FaPlay size={12} className="ml-0.5" />}
                 </button>
                 <button onClick={() => step(1)} aria-label="Next" data-cursor="link"><FaStepForward /></button>

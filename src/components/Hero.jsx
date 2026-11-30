@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import {
   motion,
-  animate,
   useAnimationFrame,
   useMotionValue,
   useSpring,
@@ -15,9 +14,9 @@ import {
   FaMusic,
   FaPhoneAlt,
 } from "react-icons/fa";
-import heroCutout from "../assets/hero-cutout.png"; // transparent PNG cut-out of you (see notes)
+import heroCutout from "../assets/hero-cutout.png"; // transparent PNG cut-out; only its SHAPE is shown
 import { useCategory } from "./CategoryContext";
-import { CategoryTabs, clamp } from "./ui";
+import { CategoryTabs, ThemeSync } from "./ui";
 
 // Different radii + speeds so the cards drift past each other instead of marching in a ring.
 const CARDS = [
@@ -99,9 +98,9 @@ const FloatCard = ({ card, stageRef, paused, active, onPick }) => {
           moved.current = true;
         }}
         onDragEnd={() => (dragging.current = false)}
-        onClick={(e) => {
+        onClick={() => {
           if (moved.current) return;
-          onPick(card.id, e.currentTarget.getBoundingClientRect());
+          onPick(card.id);
         }}
         whileHover={{ scale: 1.06 }}
         whileDrag={{ scale: 1.12 }}
@@ -110,7 +109,7 @@ const FloatCard = ({ card, stageRef, paused, active, onPick }) => {
       >
         <motion.div
           style={{ scale: s }}
-          className={`relative flex h-full w-full flex-col items-center justify-center gap-2 border bg-[#171a27]/90 text-white backdrop-blur-sm transition-colors duration-300 ${
+          className={`card-surface relative flex h-full w-full flex-col items-center justify-center gap-2 border text-white backdrop-blur-sm transition-colors duration-300 ${
             active ? "border-[var(--accent)]" : "border-white/25"
           }`}
         >
@@ -118,7 +117,9 @@ const FloatCard = ({ card, stageRef, paused, active, onPick }) => {
             Skills
           </span>
           <span
-            className={`absolute right-2 top-2 h-1.5 w-1.5 transition-colors ${active ? "bg-[var(--accent)]" : "bg-white/25"}`}
+            className={`absolute right-2 top-2 h-1.5 w-1.5 transition-colors ${
+              active ? "bg-[var(--accent)]" : "bg-white/25"
+            }`}
           />
           <Icon className="text-[26px] sm:text-[38px]" />
           <span className="text-[11px] font-medium sm:text-[15px]">
@@ -134,25 +135,9 @@ const Hero = () => {
   const { category, setCategory } = useCategory();
   const isArt = category === "art";
   const stageRef = useRef(null);
-  const photoRef = useRef(null);
   const paused = useRef(false);
-  const origin = useRef({ x: 50, y: 30 });
 
-  // reveal: 0 = white silhouette, 1 = real photo. A circle grows from the card you clicked.
-  const reveal = useMotionValue(0);
-  const clip = useTransform(
-    reveal,
-    (v) => `circle(${v * 160}% at ${origin.current.x}% ${origin.current.y}%)`,
-  );
-  useEffect(() => {
-    const c = animate(reveal, isArt ? 1 : 0, {
-      duration: isArt ? 1.3 : 0.8,
-      ease: [0.7, 0, 0.2, 1],
-    });
-    return () => c.stop();
-  }, [isArt, reveal]);
-
-  // tiny pointer parallax on the portrait
+  // tiny pointer parallax on the silhouette
   const mx = useMotionValue(0),
     my = useMotionValue(0);
   const px = useSpring(useTransform(mx, [-1, 1], [-14, 14]), {
@@ -172,26 +157,20 @@ const Hero = () => {
     return () => window.removeEventListener("scroll", f);
   }, []);
 
-  const pick = (id, rect) => {
-    const ph = photoRef.current?.getBoundingClientRect();
-    if (id === "art" && rect && ph) {
-      origin.current = {
-        x: clamp(
-          ((rect.left + rect.width / 2 - ph.left) / ph.width) * 100,
-          -20,
-          120,
-        ),
-        y: clamp(
-          ((rect.top + rect.height / 2 - ph.top) / ph.height) * 100,
-          -20,
-          120,
-        ),
-      };
-    } else origin.current = { x: 50, y: 30 };
-    setCategory(id === "art" && isArt ? "tech" : id); // tapping Art twice flips back to the silhouette
-  };
+  // tapping Art twice flips back to the dark theme
+  const pick = (id) => setCategory(id === "art" && isArt ? "tech" : id);
 
   const blend = isArt ? "" : "mix-blend-difference";
+
+  // the cut-out PNG is used as a mask, so the gradient takes exactly its shape
+  const silhouetteMask = {
+    maskImage: `url(${heroCutout})`,
+    WebkitMaskImage: `url(${heroCutout})`,
+    maskSize: "100% 100%",
+    WebkitMaskSize: "100% 100%",
+    maskRepeat: "no-repeat",
+    WebkitMaskRepeat: "no-repeat",
+  };
 
   return (
     <div
@@ -200,7 +179,7 @@ const Hero = () => {
       className="relative h-full w-full overflow-hidden"
       style={{
         background:
-          "linear-gradient(180deg,#232a47 0%,#171a27 38%,#171a27 100%)",
+          "linear-gradient(180deg,var(--c-top) 0%,var(--c-base) 38%,var(--c-base) 100%)",
       }}
       onMouseMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
@@ -208,6 +187,20 @@ const Hero = () => {
         my.set(((e.clientY - r.top) / r.height) * 2 - 1);
       }}
     >
+      {/* sets <html data-theme="art|dark"> so the whole site changes colour */}
+      <ThemeSync />
+
+      {/* colourful aurora, only visible in the Art theme */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-1000"
+        style={{
+          opacity: isArt ? 1 : 0,
+          background:
+            "radial-gradient(40% 35% at 18% 25%, rgba(255,107,74,.38), transparent), radial-gradient(35% 40% at 85% 30%, rgba(34,211,238,.30), transparent), radial-gradient(45% 40% at 60% 95%, rgba(236,72,153,.34), transparent)",
+        }}
+      />
+
       <div
         aria-hidden="true"
         className="bg-grid pointer-events-none absolute inset-[18px] opacity-[.12]"
@@ -221,33 +214,36 @@ const Hero = () => {
       <CategoryTabs
         size="sm"
         value={category}
-        onChange={(c) => {
-          origin.current = { x: 50, y: 30 };
-          setCategory(c);
-        }}
+        onChange={setCategory}
         className="absolute left-[34px] top-[78px] z-40 flex-wrap sm:left-[50px]"
       />
 
-      {/* portrait: silhouette underneath, real photo revealed on top */}
+      {/* silhouette: white in dark theme, colour gradient in Art theme (no real photo shown) */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[9%] flex items-end justify-center">
         <motion.div
-          ref={photoRef}
           style={{ x: px, y: py }}
-          className="relative h-full"
+          className="relative h-full max-w-none shrink-0"
         >
+          {/* base: white silhouette (also defines the box size) */}
           <img
             src={heroCutout}
             alt=""
             draggable={false}
-            className="block h-full w-auto"
+            className="block h-full w-auto max-w-none select-none"
             style={{ filter: "brightness(0) invert(1)" }}
           />
-          <motion.img
-            src={heroCutout}
-            alt="Hanna Maria"
-            draggable={false}
-            style={{ clipPath: clip }}
-            className="absolute inset-0 h-full w-full"
+          {/* overlay: gradient clipped to the exact same shape, fades in for Art */}
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-0"
+            initial={false}
+            animate={{ opacity: isArt ? 1 : 0 }}
+            transition={{ duration: 0.9, ease: "easeInOut" }}
+            style={{
+              ...silhouetteMask,
+              background:
+                "linear-gradient(160deg,#ffb347 0%,#ff6b4a 25%,#ec4899 50%,#8b5cf6 75%,#22d3ee 100%)",
+            }}
           />
         </motion.div>
       </div>
@@ -309,14 +305,14 @@ const Hero = () => {
           <a
             href="#works"
             data-cursor="link"
-            className="flex items-center gap-3 bg-white px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-[#171a27] transition-transform hover:-translate-y-0.5"
+            className="flex items-center gap-3 bg-white px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-[color:var(--c-base)] transition-transform hover:-translate-y-0.5"
           >
             See the work <span>↓</span>
           </a>
           <a
             href="#contact"
             data-cursor="link"
-            className="flex items-center gap-3 border border-white/30 bg-[#171a27]/60 px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-white/80 backdrop-blur transition-colors hover:border-white hover:text-white"
+            className="btn-surface flex items-center gap-3 border border-white/30 px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-white/80 backdrop-blur transition-colors hover:border-white hover:text-white"
           >
             <FaPhoneAlt className="text-[10px]" /> Contact me
           </a>

@@ -1,46 +1,88 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { CATEGORIES } from "./CategoryContext";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { CATEGORIES, useCategory } from "./CategoryContext";
 
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 const TONES = {
-  dark: "#171a27",
-  blue: "linear-gradient(180deg,#171a27 0%,#26305a 50%,#171a27 100%)",
-  deep: "linear-gradient(180deg,#141725 0%,#101323 100%)",
+  dark: "var(--c-base)",
+  blue: "linear-gradient(180deg,var(--c-base) 0%,var(--c-mid) 50%,var(--c-base) 100%)",
+  deep: "linear-gradient(180deg,var(--c-deep-a) 0%,var(--c-deep-b) 100%)",
+};
+
+export const ThemeSync = () => {
+  const { category } = useCategory();
+  useEffect(() => {
+    document.documentElement.dataset.theme =
+      category === "art" ? "art" : "dark";
+  }, [category]);
+  return null;
 };
 
 const fade = (s) => ({ maskImage: s, WebkitMaskImage: s });
 
 const Cross = ({ className }) => (
-  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 17 17" className={`absolute text-white/30 ${className}`}>
+  <svg
+    aria-hidden="true"
+    width="17"
+    height="17"
+    viewBox="0 0 17 17"
+    className={`absolute text-white/30 ${className}`}
+  >
     <path d="M8.5 0v17M0 8.5h17" stroke="currentColor" strokeWidth="1" />
   </svg>
 );
 
 /** Decorative layer behind a Slide's content. variant: grid | dots | hatch | rings */
 export const Backdrop = ({ variant = "grid", num }) => (
-  <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+  >
     {/* soft colour glows */}
     <div
       className="absolute -right-48 -top-24 h-[520px] w-[520px] rounded-full"
-      style={{ background: "radial-gradient(closest-side, rgba(70,104,255,.22), transparent)" }}
+      style={{
+        background: "radial-gradient(closest-side, var(--glow-a), transparent)",
+      }}
     />
     <div
       className="absolute -bottom-40 -left-40 h-[460px] w-[460px] rounded-full"
-      style={{ background: "radial-gradient(closest-side, rgba(162,89,255,.12), transparent)" }}
+      style={{
+        background: "radial-gradient(closest-side, var(--glow-b), transparent)",
+      }}
     />
 
     {/* pattern */}
     {variant === "grid" && (
-      <div className="bg-grid absolute inset-0 opacity-30" style={fade("radial-gradient(75% 60% at 50% 35%, #000 0%, transparent 100%)")} />
+      <div
+        className="bg-grid absolute inset-0 opacity-30"
+        style={fade(
+          "radial-gradient(75% 60% at 50% 35%, #000 0%, transparent 100%)",
+        )}
+      />
     )}
     {variant === "dots" && (
-      <div className="bg-dots absolute inset-0" style={fade("linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent)")} />
+      <div
+        className="bg-dots absolute inset-0"
+        style={fade(
+          "linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent)",
+        )}
+      />
     )}
     {variant === "hatch" && (
-      <div className="bg-hatch absolute inset-0" style={fade("linear-gradient(90deg, #000, transparent 45%, transparent 55%, #000)")} />
+      <div
+        className="bg-hatch absolute inset-0"
+        style={fade(
+          "linear-gradient(90deg, #000, transparent 45%, transparent 55%, #000)",
+        )}
+      />
     )}
     {variant === "rings" && (
       <svg
@@ -53,7 +95,7 @@ export const Backdrop = ({ variant = "grid", num }) => (
         <circle cx="400" cy="400" r="220" strokeDasharray="4 8" />
         <circle cx="400" cy="400" r="320" />
         <g className="orbit">
-          <circle cx="400" cy="80" r="6" fill="#4668ff" stroke="none" />
+          <circle cx="400" cy="80" r="6" stroke="none" style={{ fill: "var(--dot)" }} />
         </g>
       </svg>
     )}
@@ -79,7 +121,10 @@ export const Backdrop = ({ variant = "grid", num }) => (
     {num && (
       <span
         className="font-head absolute -right-4 top-6 select-none text-[clamp(160px,28vw,420px)] leading-none"
-        style={{ color: "transparent", WebkitTextStroke: "1px rgba(255,255,255,.07)" }}
+        style={{
+          color: "transparent",
+          WebkitTextStroke: "1px rgba(255,255,255,.07)",
+        }}
       >
         {num}
       </span>
@@ -88,9 +133,19 @@ export const Backdrop = ({ variant = "grid", num }) => (
 );
 /** A page "slide": it rises over the previous one, starting small + rounded and
  *  expanding to full width as you scroll (driven by wheel / trackpad / drag). */
-export const Slide = ({ id, tone = "dark", deco, num, className = "", children }) => {
+export const Slide = ({
+  id,
+  tone = "dark",
+  deco,
+  num,
+  className = "",
+  children,
+}) => {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.1"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start 0.1"],
+  });
   const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
   const radius = useTransform(scrollYProgress, [0, 1], [64, 0]);
   const shade = useTransform(scrollYProgress, [0, 1], [0.6, 0]);
@@ -122,9 +177,16 @@ export const Slide = ({ id, tone = "dark", deco, num, className = "", children }
 export const SmoothScroll = () => {
   useEffect(() => {
     const m = window.matchMedia;
-    if (m("(pointer: coarse)").matches || m("(prefers-reduced-motion: reduce)").matches) return;
-    let target = window.scrollY, current = target, raf = 0;
-    const max = () => document.documentElement.scrollHeight - window.innerHeight;
+    if (
+      m("(pointer: coarse)").matches ||
+      m("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    let target = window.scrollY,
+      current = target,
+      raf = 0;
+    const max = () =>
+      document.documentElement.scrollHeight - window.innerHeight;
     const loop = () => {
       current += (target - current) * 0.09;
       if (Math.abs(target - current) < 0.5) {
@@ -140,7 +202,11 @@ export const SmoothScroll = () => {
       if (document.body.style.overflow === "hidden") return;
       if (e.target.closest?.("[data-lenis-prevent]")) return;
       e.preventDefault();
-      target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 32 : 1), 0, max());
+      target = clamp(
+        target + e.deltaY * (e.deltaMode === 1 ? 32 : 1),
+        0,
+        max(),
+      );
       if (!raf) {
         current = window.scrollY;
         raf = requestAnimationFrame(loop);
@@ -165,13 +231,21 @@ export const RevealTitle = ({ children, className = "", as: Tag = "h2" }) => {
   return (
     <Tag className={`font-head ${className}`} aria-label={text}>
       {text.split(" ").map((w, i) => (
-        <span key={i} aria-hidden="true" className="mr-[0.2em] inline-block overflow-hidden pb-[0.05em] align-bottom">
+        <span
+          key={i}
+          aria-hidden="true"
+          className="mr-[0.2em] inline-block overflow-hidden pb-[0.05em] align-bottom"
+        >
           <motion.span
             className="inline-block"
             initial={{ y: "105%" }}
             whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "-8%" }}
-            transition={{ duration: 0.85, delay: i * 0.08, ease: [0.2, 0.8, 0.2, 1] }}
+            transition={{
+              duration: 0.85,
+              delay: i * 0.08,
+              ease: [0.2, 0.8, 0.2, 1],
+            }}
           >
             {w}
           </motion.span>
@@ -187,14 +261,27 @@ export const SectionHead = ({ num, tag, title, desc, center = false }) => (
       <span className="grid h-9 w-9 place-items-center border border-[var(--line-strong)] font-mono text-[11px] text-[var(--ink-dim)]">
         {num}
       </span>
-      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-dim)]">{tag}</span>
+      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-dim)]">
+        {tag}
+      </span>
     </div>
-    <RevealTitle className="text-[clamp(46px,9vw,136px)] text-white">{title}</RevealTitle>
-    {desc && <p className="mt-6 max-w-md text-[13px] leading-relaxed text-white/80">{desc}</p>}
+    <RevealTitle className="text-[clamp(46px,9vw,136px)] text-white">
+      {title}
+    </RevealTitle>
+    {desc && (
+      <p className="mt-6 max-w-md text-[13px] leading-relaxed text-white/80">
+        {desc}
+      </p>
+    )}
   </div>
 );
 
-export const CategoryTabs = ({ value, onChange, className = "", size = "md" }) => (
+export const CategoryTabs = ({
+  value,
+  onChange,
+  className = "",
+  size = "md",
+}) => (
   <div className={`flex items-center ${className}`} role="tablist">
     {CATEGORIES.map((c) => (
       <button
@@ -300,8 +387,22 @@ export const Gallery = ({ images, alt = "" }) => {
         </AnimatePresence>
         {n > 1 && (
           <>
-            <button onClick={() => go(-1)} className={`${btn} left-3`} aria-label="Previous image" data-cursor="link">←</button>
-            <button onClick={() => go(1)} className={`${btn} right-3`} aria-label="Next image" data-cursor="link">→</button>
+            <button
+              onClick={() => go(-1)}
+              className={`${btn} left-3`}
+              aria-label="Previous image"
+              data-cursor="link"
+            >
+              ←
+            </button>
+            <button
+              onClick={() => go(1)}
+              className={`${btn} right-3`}
+              aria-label="Next image"
+              data-cursor="link"
+            >
+              →
+            </button>
             <span className="absolute bottom-3 left-3 bg-black/60 px-2 py-1 font-mono text-[10px] text-white">
               {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
             </span>
@@ -315,7 +416,9 @@ export const Gallery = ({ images, alt = "" }) => {
               key={k}
               onClick={() => setI(k)}
               className={`h-14 w-24 shrink-0 overflow-hidden border transition-opacity ${
-                k === i ? "border-white opacity-100" : "border-white/10 opacity-50 hover:opacity-80"
+                k === i
+                  ? "border-white opacity-100"
+                  : "border-white/10 opacity-50 hover:opacity-80"
               }`}
             >
               <img src={src} alt="" className="h-full w-full object-cover" />
@@ -346,7 +449,10 @@ export const hostLabel = (url = "", fallback = "the platform") => {
 export const TagChips = ({ tags = [], className = "" }) => (
   <div className={`flex flex-wrap gap-2 ${className}`}>
     {tags.map((t) => (
-      <span key={t.name} className="border border-[var(--line)] px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-white/70">
+      <span
+        key={t.name}
+        className="border border-[var(--line)] px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-white/70"
+      >
         {t.name}
       </span>
     ))}

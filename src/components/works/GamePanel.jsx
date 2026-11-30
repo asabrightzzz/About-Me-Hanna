@@ -21,7 +21,7 @@ const GamePanel = ({ items }) => {
       <div
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
-        className="grid gap-4 border border-[var(--line)] bg-[#0f1220] p-4 lg:grid-cols-[1fr_330px]"
+        className="grid gap-4 border border-[var(--line)] bg-[var(--c-panel)] p-4 lg:grid-cols-[1fr_330px]"
       >
         <div>
           <button
@@ -42,7 +42,7 @@ const GamePanel = ({ items }) => {
               />
             </AnimatePresence>
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-            <span className="absolute bottom-4 left-4 bg-white px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#171a27]">Featured</span>
+            <span className="absolute bottom-4 left-4 bg-white px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[color:var(--c-base)]">Featured</span>
           </button>
 
           <div className="mt-3 grid auto-cols-fr grid-flow-col gap-2">
@@ -70,7 +70,7 @@ const GamePanel = ({ items }) => {
           </div>
         </div>
 
-        <div className="flex flex-col bg-gradient-to-b from-[#26305a] to-[#161b33] p-6">
+        <div className="flex flex-col bg-gradient-to-b from-[color:var(--c-mid)] to-[color:var(--c-side)] p-6">
           <AnimatePresence mode="wait">
             <motion.div key={f} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }} className="flex flex-1 flex-col">
               <h3 className="text-[26px] font-extrabold leading-tight text-white">{cur.name}</h3>
@@ -80,7 +80,7 @@ const GamePanel = ({ items }) => {
                 <button
                   onClick={() => setOpen(f)}
                   data-cursor="link"
-                  className="bg-white px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[#171a27] transition-transform hover:-translate-y-0.5"
+                  className="bg-white px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-[color:var(--c-base)] transition-transform hover:-translate-y-0.5"
                 >
                   View details
                 </button>
@@ -113,7 +113,7 @@ const GamePanel = ({ items }) => {
             whileHover={{ y: -6 }}
             onClick={() => setOpen(i)}
             data-cursor="art"
-            className="group relative aspect-[460/215] overflow-hidden bg-[#0f1220] text-left shadow-[0_10px_30px_-12px_rgba(0,0,0,.8)]"
+            className="group relative aspect-[460/215] overflow-hidden bg-[var(--c-panel)] text-left shadow-[0_10px_30px_-12px_rgba(0,0,0,.8)]"
           >
             <img src={it.images[0]} alt={it.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 to-transparent p-4">
@@ -139,7 +139,7 @@ const GamePanel = ({ items }) => {
                   target="_blank"
                   rel="noreferrer"
                   data-cursor="link"
-                  className="mt-8 inline-block w-fit bg-white px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-[#171a27] transition-transform hover:-translate-y-0.5"
+                  className="mt-8 inline-block w-fit bg-white px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-[color:var(--c-base)] transition-transform hover:-translate-y-0.5"
                 >
                   Play / read more on {hostLabel(p.link)} ↗
                 </a>

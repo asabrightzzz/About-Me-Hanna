@@ -11,28 +11,71 @@
    Mode is toggled via [data-mode="code"] / [data-mode="art"]
    on <html>, set by ModeContext. Everything below reacts to it.
    ========================================================= */
+
+/* ---------- THEME PALETTE (dark default, art = colourful) ---------- */
+@property --c-bg      { syntax: "<color>"; inherits: true; initial-value: #0a0b0e; }
+@property --c-top     { syntax: "<color>"; inherits: true; initial-value: #232a47; }
+@property --c-base    { syntax: "<color>"; inherits: true; initial-value: #171a27; }
+@property --c-mid     { syntax: "<color>"; inherits: true; initial-value: #26305a; }
+@property --c-deep-a  { syntax: "<color>"; inherits: true; initial-value: #141725; }
+@property --c-deep-b  { syntax: "<color>"; inherits: true; initial-value: #101323; }
+@property --c-card    { syntax: "<color>"; inherits: true; initial-value: #1b2140; }
+@property --c-panel   { syntax: "<color>"; inherits: true; initial-value: #0f1220; }
+@property --c-panel-2 { syntax: "<color>"; inherits: true; initial-value: #141828; }
+@property --c-overlay { syntax: "<color>"; inherits: true; initial-value: #0a0c16; }
+@property --c-side    { syntax: "<color>"; inherits: true; initial-value: #161b33; }
+@property --c-form    { syntax: "<color>"; inherits: true; initial-value: #232a47; }
+@property --c-form-2  { syntax: "<color>"; inherits: true; initial-value: #4a5a9e; }
+@property --btn-a     { syntax: "<color>"; inherits: true; initial-value: #3b4fb8; }
+@property --btn-b     { syntax: "<color>"; inherits: true; initial-value: #5b73e0; }
+@property --surface   { syntax: "<color>"; inherits: true; initial-value: #14161c; }
+@property --glow-a    { syntax: "<color>"; inherits: true; initial-value: rgba(70, 104, 255, 0.22); }
+@property --glow-b    { syntax: "<color>"; inherits: true; initial-value: rgba(162, 89, 255, 0.12); }
+@property --dot       { syntax: "<color>"; inherits: true; initial-value: #4668ff; }
+
 :root {
-  --bg: #0a0b0e;
+  --c-bg: #0a0b0e;   --c-top: #232a47;  --c-base: #171a27;  --c-mid: #26305a;
+  --c-deep-a: #141725; --c-deep-b: #101323;
+  --c-card: #1b2140; --c-panel: #0f1220; --c-panel-2: #141828; --c-overlay: #0a0c16;
+  --c-side: #161b33; --c-form: #232a47;  --c-form-2: #4a5a9e;
+  --btn-a: #3b4fb8;  --btn-b: #5b73e0;
   --surface: #14161c;
-  --surface-2: #1b1e26;
-  --ink: #ecebe4;
-  --ink-dim: #9a9ca6;
-  --line: rgba(236, 235, 228, 0.12);
-  --line-strong: rgba(236, 235, 228, 0.22);
-
-  --accent-code: #7cff6b;
-  --accent-art: #ff6b4a;
-  --accent: var(--accent-code);
-  --accent-soft: rgba(124, 255, 107, 0.14);
-
-  --font-display: "Fraunces", "Iowan Old Style", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --glow-a: rgba(70, 104, 255, 0.22);
+  --glow-b: rgba(162, 89, 255, 0.12);
+  --dot: #4668ff;
+  --bg: var(--c-bg);
 }
 
-html[data-mode="art"] {
+html[data-theme="art"] {
+  --c-bg: #12082a;   --c-top: #7b2d8e;  --c-base: #2a1250;  --c-mid: #8a2f7c;
+  --c-deep-a: #35154f; --c-deep-b: #1d0e3a;
+  --c-card: #3b1d6e; --c-panel: #24104a; --c-panel-2: #2f1558; --c-overlay: #140a2e;
+  --c-side: #35154f; --c-form: #4a1f7a;  --c-form-2: #d6457f;
+  --btn-a: #ff6b4a;  --btn-b: #ec4899;
+  --surface: #2a1250;
+  --glow-a: rgba(255, 107, 74, 0.35);
+  --glow-b: rgba(34, 211, 238, 0.22);
+  --dot: #ffb347;
   --accent: var(--accent-art);
   --accent-soft: rgba(255, 107, 74, 0.14);
 }
+
+html {
+  transition:
+    --c-bg .9s ease, --c-top .9s ease, --c-base .9s ease, --c-mid .9s ease,
+    --c-deep-a .9s ease, --c-deep-b .9s ease, --c-card .9s ease, --c-panel .9s ease,
+    --c-panel-2 .9s ease, --c-overlay .9s ease, --c-side .9s ease, --c-form .9s ease,
+    --c-form-2 .9s ease, --btn-a .9s ease, --btn-b .9s ease, --surface .9s ease,
+    --glow-a .9s ease, --glow-b .9s ease, --dot .9s ease;
+}
+
+/* permukaan semi-transparan yang ikut tema */
+.card-surface    { background: color-mix(in srgb, var(--c-base) 90%, transparent); }
+.btn-surface     { background: color-mix(in srgb, var(--c-base) 60%, transparent); }
+.tile-surface    { background: color-mix(in srgb, var(--c-base) 70%, transparent); }
+.bar-surface     { background: color-mix(in srgb, var(--c-base) 90%, transparent); }
+.form-surface    { background: color-mix(in srgb, var(--c-form) 70%, transparent); }
+.overlay-surface { background: color-mix(in srgb, var(--c-overlay) 90%, transparent); }
 
 * {
   margin: 0;
@@ -287,7 +330,7 @@ body {
   background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.5px);
   background-size: 22px 22px;
 }
-.bg-hatch {
+.bg-hatch { 
   background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 14px);
 }
 @keyframes orbit { to { transform: rotate(360deg); } }

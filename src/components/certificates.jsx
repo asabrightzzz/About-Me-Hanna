@@ -160,7 +160,7 @@ const Wall = ({ items, onClose }) => {
 
   const it = sel !== null ? items[sel] : null;
   const chip =
-    "bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#171a27]";
+    "bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider var";
 
   return (
     <Portal>
@@ -178,7 +178,7 @@ const Wall = ({ items, onClose }) => {
         className="fixed inset-0 z-[9000] touch-none select-none overflow-hidden"
         style={{
           background:
-            "radial-gradient(90% 80% at 50% 50%, #232a4d 0%, #10132a 70%, #0a0c16 100%)",
+            "radial-gradient(90% 80% at 50% 50%, var(--c-mid) 0%, var(--c-panel) 70%, var(--c-overlay) 100%)",
         }}
       >
         {cells.map((cell, k) => (
@@ -186,7 +186,7 @@ const Wall = ({ items, onClose }) => {
             key={k}
             ref={(el) => (nodes.current[k] = el)}
             data-i={cell.idx}
-            className="absolute left-0 top-0 overflow-hidden rounded-md border border-white/10 bg-[#1b2140] shadow-[0_20px_40px_-15px_rgba(0,0,0,.8)] grayscale brightness-90"
+            className="absolute left-0 top-0 overflow-hidden rounded-md border border-white/10 bg-[var(--c-card)] shadow-[0_20px_40px_-15px_rgba(0,0,0,.8)] grayscale brightness-90"
             style={{ width: CW, height: CH, willChange: "transform" }}
           >
             <img
@@ -226,7 +226,7 @@ const Wall = ({ items, onClose }) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSel(null)}
-              className="absolute inset-0 z-[600] flex flex-col items-center justify-center bg-[#0a0c16]/85 p-4 backdrop-blur-md"
+              className="absolute inset-0 z-[600] flex flex-col items-center justify-center overlay-surface p-4 backdrop-blur-md"
             >
               <motion.img
                 key={sel}
@@ -327,7 +327,7 @@ const Certificates = () => {
         />
 
         <div className="mt-14 flex justify-center">
-          <span className="mb-[-14px] z-10 bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#171a27]">
+          <span className="mb-[-14px] z-10 bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider var">
             Open gallery ↗
           </span>
         </div>
@@ -343,7 +343,7 @@ const Certificates = () => {
             mx.set(0.5);
             my.set(0.5);
           }}
-          className="block w-full border border-[var(--line)] bg-[#141828] p-5 shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)] sm:p-8"
+          className="block w-full border border-[var(--line)] bg-[var(--c-panel-2)] p-5 shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)] sm:p-8"
           aria-label="Open certificates gallery"
         >
           <motion.div

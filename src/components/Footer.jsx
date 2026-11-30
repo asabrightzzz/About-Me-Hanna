@@ -12,7 +12,7 @@ const socialLinks = [
 ];
 
 const field =
-  "w-full rounded-lg bg-[#171a27] px-4 py-3 text-[14px] text-white outline-none ring-1 ring-white/5 transition-shadow placeholder:text-white/25 focus:ring-[var(--accent)]";
+  "w-full rounded-lg bg-[var(--c-base)] px-4 py-3 text-[14px] text-white outline-none ring-1 ring-white/5 transition-shadow placeholder:text-white/25 focus:ring-[var(--accent)]";
 
 const Footer = () => {
   const formRef = useRef();
@@ -72,7 +72,7 @@ const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="w-full flex-[1.1] rounded-2xl border border-[var(--line)] bg-[#232a47]/70 p-7 backdrop-blur transition-colors duration-300 focus-within:border-[var(--accent)] focus-within:border-2 sm:p-9"
+            className="w-full flex-[1.1] rounded-2xl border border-[var(--line)] form-surface p-7 backdrop-blur transition-colors duration-300 focus-within:border-[var(--accent)] focus-within:border-2 sm:p-9"
           >
             <h3 className="font-head mb-7 text-[26px] text-white">Drop a message</h3>
             <div className="flex flex-col gap-5">
@@ -95,7 +95,7 @@ const Footer = () => {
                   type="submit"
                   data-cursor="link"
                   disabled={loading}
-                  className="rounded-lg bg-gradient-to-r from-[#3b4fb8] to-[#5b73e0] px-8 py-3 text-[13px] font-extrabold uppercase tracking-wide text-white transition-all hover:brightness-110 disabled:opacity-60"
+                  className="rounded-lg bg-[linear-gradient(90deg,var(--btn-a),var(--btn-b))] px-8 py-3 text-[13px] font-extrabold uppercase tracking-wide text-white transition-all hover:brightness-110 disabled:opacity-60"
                 >
                   {loading ? "Sending..." : "Send message"}
                 </button>
@@ -121,14 +121,14 @@ const Footer = () => {
                   title={s.name}
                   data-cursor="link"
                   whileHover={{ y: -5, rotate: -4 }}
-                  className="grid h-[52px] w-[52px] place-items-center rounded-xl border border-[var(--line-strong)] bg-[#232a47]/70 text-[18px] text-white/70 transition-colors hover:border-[var(--accent)] hover:text-white"
+                  className="grid h-[52px] w-[52px] place-items-center rounded-xl border border-[var(--line-strong)] form-surface text-[18px] text-white/70 transition-colors hover:border-[var(--accent)] hover:text-white"
                 >
                   {s.icon}
                 </motion.a>
               ))}
             </div>
 
-            <div className="mt-8 rounded-xl border border-[var(--line)] bg-gradient-to-r from-[#232a47] to-[#4a5a9e] p-4">
+            <div className="mt-8 rounded-xl border border-[var(--line)] bg-[linear-gradient(90deg,var(--c-form),var(--c-form-2))] p-4">
               <p className="text-[11px] text-white/60">Currently based in</p>
               <p className="mt-1 text-[13px] font-extrabold uppercase text-white">Bogor, Indonesia ID</p>
               <p className="mt-1 font-mono text-[10px] text-white/60">local time · {clock} WIB</p>

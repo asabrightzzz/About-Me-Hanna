@@ -24,7 +24,7 @@ const TechPanel = ({ items }) => {
             data-cursor="link"
             className="ticks group flex flex-col bg-[#1b2140] p-4 text-left"
           >
-            <div className="mb-4 aspect-[4/3] overflow-hidden bg-[#141935]">
+            <div className="mb-4 aspect-[4/3] overflow-hidden bg-[var(--c-panel-2)]">
               <img src={it.images[0]} alt={it.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="flex items-baseline justify-between gap-3">
@@ -59,7 +59,7 @@ const TechPanel = ({ items }) => {
                   target="_blank"
                   rel="noreferrer"
                   data-cursor="link"
-                  className="mt-8 inline-flex w-fit items-center gap-3 bg-white px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-[#171a27] transition-transform hover:-translate-y-0.5"
+                  className="mt-8 inline-flex w-fit items-center gap-3 bg-white px-5 py-3 font-mono text-[11px] uppercase tracking-wider var transition-transform hover:-translate-y-0.5"
                 >
                   <FaGithub /> View repository ↗
                 </a>
