@@ -15,7 +15,7 @@ const roles = [
     num: "01",
     title: "Software Engineer",
     description:
-      "Building interfaces and systems that hold up — from the first sketch to production.",
+      "Building interfaces and systems that hold up from the first sketch to production.",
     modelPath: "./desktop_pc/scene.gltf",
   },
   {
@@ -29,7 +29,7 @@ const roles = [
     num: "03",
     title: "Music Producer",
     description:
-      "Arranging sound the same way I arrange components — piece by piece.",
+      "Arranging sound the same way I arrange components piece by piece.",
     modelPath: "./midi_controller/akai_mpk_mini_midi_controller.glb",
   },
   {
@@ -149,7 +149,7 @@ const Expertise = () => (
         num="03"
         tag="Multidisciplinary"
         title="Expertise"
-        desc="Four disciplines, one process — the tools change, the way of thinking doesn't."
+        desc="Four disciplines, one process the tools change, the way of thinking doesn't."
       />
       <div className="mt-14 grid gap-6 md:grid-cols-2">
         {roles.map((r, i) => (

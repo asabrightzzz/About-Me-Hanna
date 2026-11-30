@@ -19,9 +19,9 @@ const workStyles = [
 ];
 
 const P1 =
-  "I'm a full-stack developer who also edits video, produces music, and draws not as side hobbies, but as one practice. Writing a clean function and mixing a clean track ask for the same thing: knowing exactly what to cut.";
+  "I'm a full-stack developer who also edits video, doing music, and draws not as side hobbies, but as one practice. Passion for continous learning and building things that are useful, beautiful, and fun is what drives me.";
 const P2 =
-  "Day to day that means shipping web products end-to-end, cutting and grading footage, designing graphics, engineering sound in the studio, and occasionally building the game those pieces all belong in.";
+  "I combine technical skills with creative vision to deliver impactful solutions.";
 
 const Word = ({ w, i, n, p, strong }) => {
   const o = useTransform(p, [i / n, Math.min(1, (i + 3) / n)], [0.16, 1]);
@@ -188,7 +188,7 @@ const About = () => (
 
       <div className="mt-28 text-center">
         <p className="mb-8 font-mono text-[12px] uppercase tracking-[0.3em] text-[var(--ink-dim)]">
-          — Work style —
+           Work style 
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           {workStyles.map((s, i) => (
@@ -214,7 +214,7 @@ const About = () => (
           ))}
         </div>
         <p className="mt-5 font-mono text-[10px] text-[var(--ink-dim)]">
-          // they're draggable — they snap back
+          // they're draggable - they snap back
         </p>
       </div>
     </div>
