@@ -7,8 +7,8 @@ import { Slide, RevealTitle } from "./ui";
 const socialLinks = [
   { name: "Email", icon: <FaEnvelope />, link: "mailto:hannamarialim1@gmail.com" },
   { name: "LinkedIn", icon: <FaLinkedin />, link: "https://www.linkedin.com/in/hanna-maria-lim" },
-  { name: "GitHub", icon: <FaGithub />, link: "https://github.com/asabrightzzz" },
-  { name: "Instagram", icon: <FaInstagram />, link: "https://www.instagram.com/asabright_/" },
+  { name: "GitHub", icon: <FaGithub />, link: "https://www.github.com/asabrightzzz" },
+  { name: "Instagram", icon: <FaInstagram />, link: "https://www.instagram.com/auken.env" },
 ];
 
 const field =

@@ -7,7 +7,6 @@ import {
   nodejs,
   git,
   figma,
-  docker,
   threejs,
   project1,
   river,
@@ -26,13 +25,8 @@ import {
   posgresql,
   arduino,
   track2,
-  docs1,
   cert1,
   cert2,
-  ketua,
-  pubspik,
-  kemblok,
-  juara1,
   kelolaku,
   merdeka,
   wirth,
@@ -41,23 +35,20 @@ import {
   kaiser,
   cert3,
   leon,
-  drive,
-  trialclass,
-  certmpk,
-  dndcert,
-  linguisticcert,
-  interpersonacert,
-  dnd,
-  pameranitec,
-  pengurus,
-  piano,
-  gitar,
-  menang,
   metbank,
   gambar4,
   miles,
   ospek,
   webmetlen,
+  tech,
+  art,
+  game,
+  musicc,
+  cert4,
+  raapid,
+  aircool,
+  invera,
+  nirmala
 } from "../assets";
 
 export const navLinks = [
@@ -88,26 +79,88 @@ export const navLinks = [
 ];
 
 const projects = [
-  {
-    name: "Artisan Beverages Studio Landing Page",
-    description: "Web-based platform for introducing artisan beverages.",
+
+  //tech
+      {
+    name: "Nirmala Memorial Park",
+    description: "A website for showcasing the Nirmala Memorial Park.",
     tags: [
-      { name: "html", color: "blue-text-gradient" },
-      { name: "Javascript", color: "blue-text-gradient" },
+      { name: "Figma", color: "blue-text-gradient" },
     ],
-    image: project1,
-    source_code_link: "https://github.com/asabrightzzz/homepage-abs",
+    image: nirmala,
+    source_code_link:
+      "https://nirmalamemorialpark.com/",
     category: "tech",
   },
-  {
-    name: "Kelolaku",
-    description: "Kelolaku is a Mobile App for personal finance management.",
+    {
+    name: "Raapid Barbershop & Coffee",
+    description: "A website for showcasing the Raapid Barbershop & Coffee business.",
     tags: [
-      { name: "flutter", color: "blue-text-gradient" },
-      { name: "SQlite", color: "blue-text-gradient" },
+      { name: "next.js", color: "blue-text-gradient" },
     ],
-    image: kelolaku,
-    source_code_link: "https://github.com/asabrightzzz/KelolaKu",
+    image: raapid,
+    source_code_link:
+      "#",
+    category: "tech",
+  },
+     {
+    name: "Aircool",
+    description: "Air conditioning service management system for residential and commercial use.",
+    tags: [
+      { name: "react", color: "blue-text-gradient" },
+    ],
+    image: aircool,
+    source_code_link:
+      "#",
+    category: "tech",
+  },
+   {
+    name: "Invera",
+    description: "Inventory management system for IT departments.",
+    tags: [
+      { name: "Flutter", color: "blue-text-gradient" },
+      { name: "PosgreSQL", color: "blue-text-gradient" },
+      { name: "Express.js", color: "blue-text-gradient" },
+    ],
+    image: invera,
+    source_code_link:
+      "#",
+    category: "tech",
+  },
+    {
+    name: "Website SMK Pariwisata Metland",
+    description: "A website for showcasing the SMK Pariwisata Metland school.",
+    tags: [
+      { name: "React.js", color: "blue-text-gradient" },
+      { name: "Laravel", color: "blue-text-gradient" },
+      { name: "Tailwind CSS", color: "blue-text-gradient" },
+    ],
+    image: webmetlen,
+    source_code_link:
+      "https://smkmetland.net/",
+    category: "tech",
+  },
+    {
+    name: "MILES UI/UX Design",
+    description: "A UI/UX design project for the Learning Monitoring Student.",
+    tags: [{ name: "Figma", color: "blue-text-gradient" }],
+    image: miles,
+    source_code_link:
+      "https://drive.google.com/drive/folders/1nQqbpaAk5VgK8DiQHlP_Bd44TxiSvMDZ?usp=drive_link",
+    category: "tech",
+  },
+    {
+    name: "Website OSIS & MPK SMK Pariwisata Metland",
+    description:
+      "A website for showcasing the OSIS and MPK activities at SMK Pariwisata Metland.",
+    tags: [
+      { name: "Vue.js", color: "blue-text-gradient" },
+      { name: "Laravel", color: "blue-text-gradient" },
+      { name: "Tailwind CSS", color: "blue-text-gradient" },
+    ],
+    image: ospek,
+    source_code_link:
+      "https://drive.google.com/drive/folders/1LOwPU-FSlJ5Tr1iGPKh5gUdG1wI7SeYh?usp=drive_link",
     category: "tech",
   },
   {
@@ -136,42 +189,29 @@ const projects = [
       "https://drive.google.com/drive/folders/1YhmO9ww6QNQLQBEUcd1auHdQZtAZEX5u?usp=drive_link",
     category: "tech",
   },
-  {
-    name: "Website SMK Pariwisata Metland",
-    description: "A website for showcasing the SMK Pariwisata Metland school.",
+    {
+    name: "Kelolaku",
+    description: "Kelolaku is a Mobile App for personal finance management.",
     tags: [
-      { name: "React.js", color: "blue-text-gradient" },
-      { name: "Laravel", color: "blue-text-gradient" },
-      { name: "Tailwind CSS", color: "blue-text-gradient" },
+      { name: "flutter", color: "blue-text-gradient" },
+      { name: "SQlite", color: "blue-text-gradient" },
     ],
-    image: webmetlen,
-    source_code_link:
-      "https://drive.google.com/drive/folders/1lkfnu1PJYw_cA40OGeiaVXq4Ofc9qgde?usp=drive_link",
+    image: kelolaku,
+    source_code_link: "https://github.com/asabrightzzz/KelolaKu",
     category: "tech",
   },
   {
-    name: "MILES UI/UX Design",
-    description: "A UI/UX design project for the Learning Monitoring Student.",
-    tags: [{ name: "Figma", color: "blue-text-gradient" }],
-    image: miles,
-    source_code_link:
-      "https://drive.google.com/drive/folders/1nQqbpaAk5VgK8DiQHlP_Bd44TxiSvMDZ?usp=drive_link",
-    category: "tech",
-  },
-  {
-    name: "Website OSIS & MPK SMK Pariwisata Metland",
-    description:
-      "A website for showcasing the OSIS and MPK activities at SMK Pariwisata Metland.",
+    name: "Artisan Beverages Studio Landing Page",
+    description: "Web-based platform for introducing artisan beverages.",
     tags: [
-      { name: "Vue.js", color: "blue-text-gradient" },
-      { name: "Laravel", color: "blue-text-gradient" },
-      { name: "Tailwind CSS", color: "blue-text-gradient" },
+      { name: "html", color: "blue-text-gradient" },
+      { name: "Javascript", color: "blue-text-gradient" },
     ],
-    image: ospek,
-    source_code_link:
-      "https://drive.google.com/drive/folders/1LOwPU-FSlJ5Tr1iGPKh5gUdG1wI7SeYh?usp=drive_link",
+    image: project1,
+    source_code_link: "https://github.com/asabrightzzz/homepage-abs",
     category: "tech",
   },
+  //art
   {
     name: "River",
     description: "A series of digital artworks inspired by river and ocean.",
@@ -235,6 +275,8 @@ const projects = [
       "https://www.instagram.com/p/DYALAngD7xD/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
     category: "art",
   },
+  
+  //music
   {
     name: "Instrumental",
     description: "Hype beat instrumental for various uses.",
@@ -288,73 +330,28 @@ const technologyStacks = [
 
 const documentations = [
   {
-    title: "UI/UX Design Competition LP31 Depok 2025",
+    title: "TECH",
     caption:
-      "Presentation and documentation of the UI/UX design competition event for national vocational school/high school students.",
-    image: docs1,
+      "code, learn, and create. I document my journey in the tech world through various projects and experiences.",
+    image: tech,
   },
   {
-    title: "Inauguration of the 2025 Organization Chair",
+    title: "ART",
     caption:
-      "Documentation of the inauguration activities of the heads of various organizations with me as the head of ITEC (Information Technology Engineering Club).",
-    image: ketua,
+      "Documentation of my artistic endeavors and creative projects.",
+    image: art,
   },
   {
-    title: "Event Kerennya Indonesiaku 2025",
+    title: "GAME",
     caption:
-      "Presentation introducing the PPLG (Pengembangan Perangkat Lunak & Gim) major to the general public.",
-    image: pubspik,
+      "Documentation of my gaming experiences and projects.",
+    image: game,
   },
   {
-    title: "BinLatSAR Activities in 2025",
+    title: "MUSIC",
     caption:
-      "Basic Training is a mandatory activity for all new students. As a committee member and support member, there are many obligations to fulfill.",
-    image: kemblok,
-  },
-  {
-    title:
-      "Group photo with the 1st Winner of the UI/UX Design Trilogi Competition",
-    caption:
-      "Documentation of the 1st place winner of the UI/UX Design Trilogi Competition.",
-    image: juara1,
-  },
-  {
-    title: "Trial Class UI/UX Design Teaching",
-    caption: "Documentation of the trial class for UI/UX Design.",
-    image: trialclass,
-  },
-  {
-    title: "being a judge of D&D Competition",
-    caption:
-      "getting the appreciation certificate for being a judge of D&D Competition.",
-    image: dnd,
-  },
-  {
-    title: "winning the 3rd place of the website development competition",
-    caption:
-      "Documentation of winning the 3rd place of the website development competition at SMK Pariwisata Metland.",
-    image: menang,
-  },
-  {
-    title: "playing piano for extracurricular activity",
-    caption: "Documentation of playing piano.",
-    image: piano,
-  },
-  {
-    title: "playing guitar for extracurricular activity",
-    caption: "Documentation of playing guitar.",
-    image: gitar,
-  },
-  {
-    title: "ITEC organization Comittee",
-    caption:
-      "Documentation of committee and support member of ITEC organization.",
-    image: pengurus,
-  },
-  {
-    title: "ITEC Organization Exhibition",
-    caption: "Documentation of the ITEC organization's exhibition activities.",
-    image: pameranitec,
+      "Documentation of my musical endeavors and creative projects.",
+    image: musicc,
   },
 ];
 
@@ -369,20 +366,8 @@ const certificates = [
     image: cert3,
   },
   {
-    name: "Appreciation Certificate of being a part of the Organization",
-    image: certmpk,
-  },
-  {
-    name: "Appreciation Certificate as a judge of D&D Competition",
-    image: dndcert,
-  },
-  {
-    name: "Linguistic Skills Certificate among class peers",
-    image: linguisticcert,
-  },
-  {
-    name: "Interpersonal Skills Certificate among class peers",
-    image: interpersonacert,
+    name: "Certificate of Appreciation of the UI/UX Design Team",
+    image: cert4,
   },
 ];
 

@@ -7,7 +7,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { Slide, RevealTitle } from "./ui";
-import myPhoto from "../assets/hannuy.jpeg";
+import myPhoto from "../assets/laut.jpeg";
 
 const workStyles = [
   { title: "Fast Learner" },
@@ -102,10 +102,10 @@ const PhotoFrame = () => {
     >
       <div className="mb-3 flex items-center justify-between">
         <span className="bg-white px-3 py-1 font-mono text-[11px] text-[color:var(--c-base)]">
-          Hanna Maria | Bio
+          Hanna Maria | Pic
         </span>
         <span className="font-mono text-[11px] text-[var(--ink-dim)]">
-          Bogor, Indonesia
+          Indonesia
         </span>
       </div>
       <motion.div

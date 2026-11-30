@@ -327,7 +327,7 @@ const Certificates = () => {
         />
 
         <div className="mt-14 flex justify-center">
-          <span className="mb-[-14px] z-10 bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider var">
+          <span className="mb-[-14px] z-10 bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[color:var(--c-base)]">
             Open gallery ↗
           </span>
         </div>
