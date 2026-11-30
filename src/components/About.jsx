@@ -45,7 +45,6 @@ const Word = ({ w, i, n, p, strong }) => {
   );
 };
 
-// Words light up as you scroll past them, so the paragraph reads itself in.
 const ScrubText = ({ text, strong = [] }) => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
