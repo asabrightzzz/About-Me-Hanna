@@ -1,32 +1,39 @@
-import React, { useState, useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { SectionWrapper } from "../hoc";
-import { fadeIn } from "../utils/motion";
+import { motion } from "framer-motion";
+import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from "react-icons/fa";
+import { Slide, RevealTitle } from "./ui";
 
-import { 
-  FaGithub, 
-  FaLinkedin, 
-  FaInstagram, 
-  FaEnvelope, 
-  FaFileDownload, 
-  FaPaperPlane 
-} from "react-icons/fa";
+const socialLinks = [
+  { name: "Email", icon: <FaEnvelope />, link: "mailto:hannamarialim1@gmail.com" },
+  { name: "LinkedIn", icon: <FaLinkedin />, link: "https://www.linkedin.com/in/hanna-maria-lim" },
+  { name: "GitHub", icon: <FaGithub />, link: "https://github.com/asabrightzzz" },
+  { name: "Instagram", icon: <FaInstagram />, link: "https://www.instagram.com/asabright_/" },
+];
+
+const field =
+  "w-full rounded-lg bg-[#171a27] px-4 py-3 text-[14px] text-white outline-none ring-1 ring-white/5 transition-shadow placeholder:text-white/25 focus:ring-[var(--accent)]";
 
 const Footer = () => {
   const formRef = useRef();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null);
+  const [clock, setClock] = useState("");
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
-  };
+  useEffect(() => {
+    const f = () => setClock(new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }));
+    f();
+    const t = setInterval(f, 20000);
+    return () => clearInterval(t);
+  }, []);
+
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
-
+    setStatus(null);
     emailjs
       .send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
@@ -43,131 +50,96 @@ const Footer = () => {
       .then(
         () => {
           setLoading(false);
-          alert("Thank you! I will get back to you as soon as possible.");
+          setStatus({ ok: true, text: "Thank you! I will get back to you as soon as possible." });
           setForm({ name: "", email: "", message: "" });
         },
         (error) => {
           setLoading(false);
           console.error(error);
-          alert("Ahh, something went wrong. Please try again.");
+          setStatus({ ok: false, text: "Ahh, something went wrong. Please try again." });
         }
       );
   };
 
-  const socialLinks = [
-    { name: "Email", icon: <FaEnvelope />, link: "mailto:hannamarialim1@gmail.com", color: "hover:text-red-500" },
-    { name: "LinkedIn", icon: <FaLinkedin />, link: "https://www.linkedin.com/in/hanna-maria-lim", color: "hover:text-blue-500" },
-    { name: "GitHub", icon: <FaGithub />, link: "https://github.com/asabrightzzz", color: "hover:text-gray-400" },
-    { name: "Instagram", icon: <FaInstagram />, link: "https://www.instagram.com/asabright_/", color: "hover:text-pink-500" },
-  ];
-
   return (
-    <footer className="w-full pt-12 pb-8 overflow-hidden relative z-10">
-      <div className="flex flex-col lg:flex-row gap-10 items-start justify-between">
-        
-        {/* Inbox / Contact Form */}
-        <motion.div 
-          variants={fadeIn("right", "tween", 0.2, 1)}
-          className="flex-[0.75] bg-black-100 p-8 rounded-3xl border border-white/10 w-full relative group"
-        >
-          {/* glow effect Background */}
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#18c8ff] to-[#a259ff] rounded-3xl blur opacity-10 group-hover:opacity-20 transition duration-1000"></div>
-          
-          <h3 className="text-white font-black md:text-[30px] sm:text-[24px] text-[20px] mb-6 flex items-center gap-3 relative z-10">
-            Drop a Message <FaPaperPlane className="text-[#18c8ff] text-sm animate-bounce relative z-10" />
-          </h3>
-
-          <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-6 pointer-events-auto">
-            <div className="flex flex-col md:flex-row gap-4">
-              <label className="flex flex-col flex-1">
-                <span className="text-white font-medium mb-2 text-sm">Name</span>
-                <input
-                  type="text"
-                  name="name"
-                  value={form.name}
-                  onChange={handleChange}
-                  placeholder="What's your name?"
-                  className="bg-tertiary py-3 px-4 placeholder:text-secondary text-white rounded-xl border border-white/5 outline-none focus:border-[#18c8ff] transition-all relative z-[50] pointer-events-auto"
-                  required
-                />
+    <Slide id="contact" tone="blue">
+      <footer className="mx-auto max-w-[1100px] px-5 pb-10 pt-24 sm:px-10 sm:pt-32">
+        <div className="flex flex-col items-start gap-12 lg:flex-row">
+          <motion.form
+            ref={formRef}
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="w-full flex-[1.1] rounded-2xl border border-[var(--line)] bg-[#232a47]/70 p-7 backdrop-blur transition-colors duration-300 focus-within:border-[var(--accent)] focus-within:border-2 sm:p-9"
+          >
+            <h3 className="font-head mb-7 text-[26px] text-white">Drop a message</h3>
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-5 md:flex-row">
+                <label className="flex flex-1 flex-col gap-2 text-[13px] text-white/90">
+                  Name
+                  <input type="text" name="name" value={form.name} onChange={handleChange} placeholder="what's your name?" className={field} required />
+                </label>
+                <label className="flex flex-1 flex-col gap-2 text-[13px] text-white/90">
+                  Email
+                  <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="what's your email?" className={field} required />
+                </label>
+              </div>
+              <label className="flex flex-col gap-2 text-[13px] text-white/90">
+                Message
+                <textarea rows={4} name="message" value={form.message} onChange={handleChange} placeholder="say something" className={`${field} resize-none`} required />
               </label>
-              <label className="flex flex-col flex-1">
-                <span className="text-white font-medium mb-2 text-sm">Email</span>
-                <input
-                  type="email"
-                  name="email"
-                  value={form.email}
-                  onChange={handleChange}
-                  placeholder="What's your email?"
-                  className="bg-tertiary py-3 px-4 placeholder:text-secondary text-white rounded-xl border border-white/5 outline-none focus:border-[#18c8ff] transition-all relative z-[50] pointer-events-auto"
-                  required
-                />
-              </label>
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="submit"
+                  data-cursor="link"
+                  disabled={loading}
+                  className="rounded-lg bg-gradient-to-r from-[#3b4fb8] to-[#5b73e0] px-8 py-3 text-[13px] font-extrabold uppercase tracking-wide text-white transition-all hover:brightness-110 disabled:opacity-60"
+                >
+                  {loading ? "Sending..." : "Send message"}
+                </button>
+                {status && <p className={`text-[12px] ${status.ok ? "text-[#7cff9b]" : "text-[#ff6b4a]"}`}>{status.text}</p>}
+              </div>
             </div>
-            <label className="flex flex-col">
-              <span className="text-white font-medium mb-2 text-sm">Message</span>
-              <textarea
-                rows={4}
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                placeholder="Say something amazing..."
-                className="bg-tertiary py-3 px-4 placeholder:text-secondary text-white rounded-xl border border-white/5 outline-none focus:border-[#18c8ff] transition-all resize-none relative z-[50] pointer-events-auto"
-                required
-              />
-            </label>
+          </motion.form>
 
-            <button
-              type="submit"
-              className="bg-[#18c8ff] py-3 px-8 outline-none w-fit text-white font-bold shadow-md shadow-primary rounded-xl hover:scale-105 transition-transform active:scale-95 flex items-center gap-2 relative z-[50] pointer-events-auto"
-            >
-              {loading ? "Sending..." : "Send Message"}
-            </button>
-          </form>
-        </motion.div>
-
-        {/* Bagian Kanan Footer */}
-        <motion.div 
-          variants={fadeIn("left", "tween", 0.2, 1)}
-          className="lg:w-[350px] w-full flex flex-col justify-between h-full py-2"
-        >
-          <div>
-            <h2 className="text-white text-[40px] font-bold">Get in <span className="text-[#18c8ff]">Touch.</span></h2>
-            <p className="text-secondary mt-4 leading-[24px]">
+          <div className="w-full lg:w-[320px]">
+            <RevealTitle className="text-[clamp(40px,5.4vw,64px)] text-white">Get in touch.</RevealTitle>
+            <p className="mt-4 text-[13px] leading-relaxed text-white/85">
               Interested in collaborating or just want to say hi? My inbox is always open for new opportunities.
             </p>
-          </div>
 
-          <div className="mt-10">
-            <p className="text-white font-medium mb-4">Find me on:</p>
-            <div className="flex flex-wrap gap-4">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.link}
+            <p className="mb-3 mt-8 text-[12px] font-bold text-white">Find me on:</p>
+            <div className="flex gap-3">
+              {socialLinks.map((s) => (
+                <motion.a
+                  key={s.name}
+                  href={s.link}
                   target="_blank"
                   rel="noreferrer"
-                  className={`w-12 h-12 rounded-2xl bg-tertiary flex items-center justify-center text-xl text-white border border-white/5 transition-all duration-300 ${social.color} hover:bg-white/10 hover:-translate-y-2`}
-                  title={social.name}
+                  title={s.name}
+                  data-cursor="link"
+                  whileHover={{ y: -5, rotate: -4 }}
+                  className="grid h-[52px] w-[52px] place-items-center rounded-xl border border-[var(--line-strong)] bg-[#232a47]/70 text-[18px] text-white/70 transition-colors hover:border-[var(--accent)] hover:text-white"
                 >
-                  {social.icon}
-                </a>
+                  {s.icon}
+                </motion.a>
               ))}
             </div>
-          </div>
-          
-          <div className="mt-10 p-4 rounded-2xl bg-gradient-to-r from-transparent to-white/5 border-r border-white/10">
-             <p className="text-secondary text-[12px]">Currently based in</p>
-             <p className="text-white text-[14px] font-bold">Bogor, Indonesia 🇮🇩</p>
-          </div>
-        </motion.div>
-      </div>
 
-      <div className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-secondary text-sm">
-        <p>©2025 Hanna. All rights reserved.</p>
-      </div>
-    </footer>
+            <div className="mt-8 rounded-xl border border-[var(--line)] bg-gradient-to-r from-[#232a47] to-[#4a5a9e] p-4">
+              <p className="text-[11px] text-white/60">Currently based in</p>
+              <p className="mt-1 text-[13px] font-extrabold uppercase text-white">Bogor, Indonesia ID</p>
+              <p className="mt-1 font-mono text-[10px] text-white/60">local time · {clock} WIB</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-20 border-t border-[var(--line)] pt-6 text-[12px] text-white/60">© 2025 Hanna. All rights reserved.</div>
+      </footer>
+    </Slide>
   );
 };
 
-export default SectionWrapper(Footer, "contact");
+export default Footer;

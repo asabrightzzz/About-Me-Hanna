@@ -1,11 +1,7 @@
-import React from "react";
-import Tilt from "react-parallax-tilt";
-import { motion } from "framer-motion";
-
-import { styles } from "../styles";
-import { SectionWrapper } from "../hoc";
-import { fadeIn, textVariant } from "../utils/motion";
-import myPhoto from "../assets/hanna1.jpg";
+import React, { useRef, useState } from "react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import { Slide, RevealTitle } from "./ui";
+import myPhoto from "../assets/hannuy.jpeg";
 
 const workStyles = [
   { title: "Fast Learner", icon: "🚀" },
@@ -16,107 +12,151 @@ const workStyles = [
   { title: "Adaptable", icon: "🔄" },
 ];
 
-const ServiceCard = ({ index, title, icon }) => (
-  <Tilt
-    className="xs:w-[250px] w-full"
-    tiltMaxAngleX={20}
-    tiltMaxAngleY={20}
-    scale={1.1}
-    transitionSpeed={450}
-  >
-    <motion.div
-      variants={fadeIn("up", "spring", index * 0.2, 0.75)}
-      className="w-full p-[1px] rounded-[24px] bg-gradient-to-br from-[#18c8ff] via-[#a259ff] to-[#ff59e8] shadow-lg hover:shadow-[#18c8ff]/40 transition-shadow duration-500"
-    >
-      <div className="bg-[#0b0e29]/80 rounded-[23px] py-8 px-6 min-h-[220px] flex justify-center items-center flex-col border border-white/10 backdrop-blur-xl relative overflow-hidden group">
-        
-        {/* corner light decoration */}
-        <div className="absolute -top-10 -right-10 w-20 h-20 bg-[#18c8ff] blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+const P1 =
+  "I'm a full-stack developer who also edits video, produces music, and draws — not as side hobbies, but as one practice. Writing a clean function and mixing a clean track ask for the same thing: knowing exactly what to cut.";
+const P2 =
+  "Day to day that means shipping web products end-to-end, cutting and grading footage, designing graphics, engineering sound in the studio, and occasionally building the game those pieces all belong in.";
 
-        {/* icon with bounce animation */}
-        <motion.div 
-          animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          className="text-5xl mb-5 filter drop-shadow-[0_0_10px_rgba(24,200,255,0.5)]"
-        >
-          {icon}
-        </motion.div>
-
-        <h3 className="text-white text-[20px] font-bold text-center tracking-wide group-hover:text-[#18c8ff] transition-colors duration-300">
-          {title}
-        </h3>
-
-        {/* Indicator */}
-        <div className="w-10 h-[2px] bg-[#18c8ff] mt-4 rounded-full transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
-      </div>
-    </motion.div>
-  </Tilt>
-);
-
-const About = () => {
+const Word = ({ w, i, n, p, strong }) => {
+  const o = useTransform(p, [i / n, Math.min(1, (i + 3) / n)], [0.16, 1]);
+  const u = useTransform(p, [i / n, Math.min(1, (i + 3) / n)], [0, 1]);
   return (
-    <div className="flex flex-col items-center">
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-12 w-full mb-20">
-        
-        <motion.div 
-          variants={fadeIn("right", "tween", 0.2, 1)}
-          className="relative group w-[280px] h-[350px] sm:w-[320px] sm:h-[400px]"
-        >
-          <div className="absolute -inset-4 bg-gradient-to-tr from-[#18c8ff] to-[#a259ff] rounded-[30px] opacity-20 blur-2xl group-hover:opacity-40 transition duration-500" />
-          
-          <div className="relative w-full h-full rounded-[24px] overflow-hidden border border-white/20 bg-tertiary shadow-2xl">
-            <img 
-              src={myPhoto} 
-              alt="Hanna Maria Illustration"
-              className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition duration-500 scale-110 hover:scale-100"
-            />
-            <div className="absolute bottom-0 w-full p-4 bg-white/5 backdrop-blur-md border-t border-white/10 text-center">
-              <p className="text-white font-medium tracking-widest text-xs uppercase opacity-80">Artist & Engineer</p>
-            </div>
-          </div>
-        </motion.div>
-        {/* introduction text */}
-        <div className="flex-1 max-w-2xl text-center lg:text-left">
-          <motion.div variants={textVariant()}>
-            <p className={`${styles.sectionSubText} text-[#18c8ff] font-bold tracking-[0.3em]`}>
-              INTRODUCTION
-            </p>
-            <h2 className={`${styles.sectionHeadText} leading-none mb-6`}>
-              About Me
-            </h2>
-          </motion.div>
-
-          <motion.p
-            variants={fadeIn("left", "", 0.1, 1)}
-            className="text-secondary text-[17px] sm:text-[18px] leading-[30px] font-light"
-          >
-            I am a <span className="text-white font-semibold">Creative Developer</span> and
-            <span className="text-white font-semibold"> Digital Artist</span> who lives at the intersection of
-            <span className="text-[#18c8ff] font-medium italic"> logic and design</span>. 
-            <br className="hidden sm:block" /><br />
-            With a passion for building intuitive <span className="text-white underline decoration-[#18c8ff] underline-offset-4">UI/UX experiences</span>, 
-            I blend technical expertise in Software development with my love for 
-            <span className="text-[#18c8ff]"> Digital Illustration</span> and 
-            <span className="text-[#18c8ff]"> Music Production</span>. 
-            Dedicated to bridging the gap between functional code and expressive art.
-          </motion.p>
-        </div>
-      </div>
-
-      {/* Work Style Cards */}
-      <motion.div variants={textVariant()} className="text-center mb-10">
-        <h3 className="text-white text-[24px] font-bold tracking-widest uppercase opacity-50">
-          — Work Style —
-        </h3>
-      </motion.div>
-
-      <div className="flex flex-wrap gap-8 justify-center w-full">
-        {workStyles.map((style, index) => (
-          <ServiceCard key={style.title} index={index} {...style} />
-        ))}
-      </div>
-    </div>
+    <span className="relative inline-block">
+      <motion.span style={{ opacity: o }} className={strong ? "font-semibold text-white" : ""}>
+        {w}&nbsp;
+      </motion.span>
+      {strong && (
+        <motion.span
+          aria-hidden="true"
+          style={{ scaleX: u }}
+          className="absolute -bottom-0.5 left-0 right-1 h-[3px] origin-left bg-[var(--accent)]"
+        />
+      )}
+    </span>
   );
 };
 
-export default SectionWrapper(About, "about");
+// Words light up as you scroll past them, so the paragraph reads itself in.
+const ScrubText = ({ text, strong = [] }) => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.88", "end 0.5"] });
+  const words = text.split(" ");
+  return (
+    <p ref={ref} className="text-[16px] leading-[1.75] text-white/90 sm:text-[17px]">
+      {words.map((w, i) => (
+        <Word key={i} w={w} i={i} n={words.length} p={scrollYProgress} strong={strong.includes(w.replace(/[.,]/g, ""))} />
+      ))}
+    </p>
+  );
+};
+
+// Photo frame with a "design tool" crosshair that follows the pointer.
+const PhotoFrame = () => {
+  const mx = useMotionValue(0.5), my = useMotionValue(0.5);
+  const [hover, setHover] = useState(false);
+  const rx = useSpring(useTransform(my, [0, 1], [5, -5]), { stiffness: 120, damping: 16 });
+  const ry = useSpring(useTransform(mx, [0, 1], [-7, 7]), { stiffness: 120, damping: 16 });
+  const lx = useTransform(mx, (v) => `${v * 100}%`);
+  const ly = useTransform(my, (v) => `${v * 100}%`);
+  const coord = useTransform([mx, my], ([a, b]) => `x ${Math.round(a * 1000)} · y ${Math.round(b * 1000)}`);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10%" }}
+      transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+      className="relative w-[min(82vw,380px)]"
+    >
+      <div className="mb-3 flex items-center justify-between">
+        <span className="bg-white px-3 py-1 font-mono text-[11px] text-[#171a27]">Hanna Maria | Bio</span>
+        <span className="font-mono text-[11px] text-[var(--ink-dim)]">Bogor, Indonesia</span>
+      </div>
+      <motion.div
+        data-cursor="art"
+        style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+        onMouseEnter={() => setHover(true)}
+        onMouseLeave={() => {
+          setHover(false);
+          mx.set(0.5);
+          my.set(0.5);
+        }}
+        onMouseMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          mx.set((e.clientX - r.left) / r.width);
+          my.set((e.clientY - r.top) / r.height);
+        }}
+        className="ticks relative aspect-[3/4] overflow-visible"
+      >
+        <div className="absolute inset-0 overflow-hidden">
+          <img
+            src={myPhoto}
+            alt="Hanna Maria"
+            className={`h-full w-full object-cover transition-all duration-700 ${hover ? "scale-100 grayscale-0" : "scale-105 grayscale-[60%]"}`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#171a27]/70 via-transparent to-transparent" />
+          <motion.span style={{ left: lx }} className={`absolute top-0 h-full w-px bg-white/50 transition-opacity ${hover ? "opacity-100" : "opacity-0"}`} />
+          <motion.span style={{ top: ly }} className={`absolute left-0 h-px w-full bg-white/50 transition-opacity ${hover ? "opacity-100" : "opacity-0"}`} />
+          <motion.span className={`absolute bottom-10 right-3 bg-black/60 px-2 py-1 font-mono text-[10px] text-white transition-opacity ${hover ? "opacity-100" : "opacity-0"}`}>
+            {coord}
+          </motion.span>
+          <span className="absolute inset-x-0 bottom-3 text-center font-mono text-[12px] tracking-[0.18em] text-white/70">
+            ARTIST &amp; ENGINEER
+          </span>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+const About = () => (
+  <Slide id="about" tone="blue">
+    <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-10 sm:py-32">
+      <div className="grid items-center gap-16 lg:grid-cols-2">
+        <div className="flex justify-center lg:justify-start">
+          <PhotoFrame />
+        </div>
+
+        <div>
+          <div className="mb-5 flex items-center gap-3">
+            <span className="grid h-9 w-9 place-items-center border border-[var(--line-strong)] font-mono text-[11px] text-[var(--ink-dim)]">02</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-dim)]">Introduction</span>
+          </div>
+          <RevealTitle className="mb-8 text-[clamp(46px,8vw,110px)] text-white">About me</RevealTitle>
+          <div className="space-y-5">
+            <ScrubText text={P1} strong={["full-stack", "developer"]} />
+            <ScrubText text={P2} />
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-28 text-center">
+        <p className="mb-8 font-mono text-[12px] uppercase tracking-[0.3em] text-[var(--ink-dim)]">— Work style —</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          {workStyles.map((s, i) => (
+            <motion.div
+              key={s.title}
+              drag
+              dragSnapToOrigin
+              dragElastic={0.3}
+              data-cursor="art"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.07 }}
+              whileHover={{ y: -4, rotate: i % 2 ? 2 : -2 }}
+              whileDrag={{ scale: 1.08, zIndex: 20 }}
+              className="flex touch-none items-center gap-3 border border-[var(--line-strong)] bg-[#171a27]/60 px-5 py-3 backdrop-blur"
+            >
+              <span className="text-[20px]">{s.icon}</span>
+              <span className="font-mono text-[12px] tracking-wide text-white">{s.title}</span>
+            </motion.div>
+          ))}
+        </div>
+        <p className="mt-5 font-mono text-[10px] text-[var(--ink-dim)]">// they're draggable — they snap back</p>
+      </div>
+    </div>
+  </Slide>
+);
+
+export default About;

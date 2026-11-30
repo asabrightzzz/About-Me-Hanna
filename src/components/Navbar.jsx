@@ -1,113 +1,102 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 
-import { styles } from "../styles";
-import { navLinks } from "../constants";
-import { logo, menu, close } from "../assets";
+const LINKS = [
+  ["About", "about"],
+  ["Expertise", "expertise"],
+  ["Works", "works"],
+  ["Stack", "tech"],
+  ["Documentations", "documentation"],
+  ["Certificates", "certificates"],
+  ["Contact", "contact"],
+];
 
 const Navbar = () => {
   const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [isHidden, setIsHidden] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      setScrolled(scrollTop > 20);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setHidden(y > last && y > window.innerHeight * 0.6);
+      last = y;
+      let cur = "";
+      for (const [, id] of LINKS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) cur = id;
+      }
+      setActive(cur);
     };
-
-    const handleZoomEvent = (e) => {
-      setIsHidden(e.detail.isZoomed);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("creativeZoom", handleZoomEvent);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("creativeZoom", handleZoomEvent);
-    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-   <nav
-      className={`${styles.paddingX} w-full flex items-center py-5 fixed top-0 z-50 transition-all duration-500 ${
-        isHidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
-      } ${
-        scrolled 
-          ? "bg-primary/80 backdrop-blur-md border-b border-white/10 py-3 shadow-lg" 
-          : "bg-gradient-to-b from-black/50 to-transparent py-5" 
-      }`}
-    >
-      <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
-        <Link
-          to='/'
-          className='flex items-center gap-2'
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img 
-            src={logo} 
-            alt='logo' 
-            className='w-9 h-9 object-contain drop-shadow-[0_0_10px_rgba(0,0,0,0.5)]' 
-          />
-        </Link>
+    <>
+      <nav
+        className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[28px] pt-[28px] text-white mix-blend-difference transition-transform duration-500 sm:px-[44px] ${
+          hidden && !open ? "-translate-y-full" : "translate-y-0"
+        }`}
+      >
+        <a href="#hero" data-cursor="link" className="text-[18px] font-black tracking-tight" onClick={() => setOpen(false)}>
+          HM.
+        </a>
 
-        {/* Desktop Navigation */}
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
-          {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-[#18c8ff]" : "text-white"
-              } hover:text-[#18c8ff] text-[18px] font-bold cursor-pointer transition-colors duration-300 relative group drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]`}
-              onClick={() => setActive(nav.title)}
-            >
-              <a href={`#${nav.id}`}>{nav.title}</a>
-              <span className={`absolute -bottom-1 left-0 w-0 h-[2px] bg-[#18c8ff] shadow-[0_0_8px_#18c8ff] transition-all duration-300 group-hover:w-full ${active === nav.title ? "w-full" : "w-0"}`} />
+        <ul className="hidden list-none gap-7 lg:flex">
+          {LINKS.map(([label, id]) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                data-cursor="link"
+                className={`relative font-mono text-[11px] uppercase tracking-[0.08em] transition-opacity ${
+                  active === id ? "opacity-100" : "opacity-60 hover:opacity-100"
+                }`}
+              >
+                {label}
+                {active === id && (
+                  <motion.span layoutId="nav-dot" className="absolute -bottom-2 left-0 right-0 h-px bg-white" />
+                )}
+              </a>
             </li>
           ))}
         </ul>
 
-        {/* Mobile Navigation*/}
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <div className="p-1 rounded-md bg-black/20 backdrop-blur-sm border border-white/10">
-            <img
-              src={toggle ? close : menu}
-              alt='menu'
-              className='w-[28px] h-[28px] object-contain cursor-pointer'
-              onClick={() => setToggle(!toggle)}
-            />
-          </div>
+        <button
+          className="font-mono text-[11px] uppercase tracking-[0.1em] lg:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Menu"
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </nav>
 
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 bg-primary/95 backdrop-blur-lg border border-white/10 absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-2xl shadow-2xl`}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.55, ease: [0.7, 0, 0.2, 1] }}
+            className="fixed inset-0 z-[48] flex flex-col justify-center gap-2 bg-[#0f1220] px-8"
           >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] transition-colors duration-300 ${
-                    active === nav.title ? "text-blue-ace" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </nav>
+            {LINKS.map(([label, id], i) => (
+              <motion.a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setOpen(false)}
+                initial={{ y: 30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1, transition: { delay: 0.25 + i * 0.05 } }}
+                className="font-head text-[11vw] text-white"
+              >
+                {label}
+              </motion.a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

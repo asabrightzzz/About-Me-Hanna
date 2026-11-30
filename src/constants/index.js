@@ -57,7 +57,7 @@ import {
   gambar4,
   miles,
   ospek,
-  webmetlen
+  webmetlen,
 } from "../assets";
 
 export const navLinks = [
@@ -66,14 +66,14 @@ export const navLinks = [
     title: "About",
   },
   {
-    id: "expertise",
-    title: "Expertise",
+    id: "disciplines",
+    title: "Disciplines",
   },
   {
     id: "works",
     title: "Works",
   },
-    {
+  {
     id: "tech",
     title: "Tech",
   },
@@ -91,7 +91,10 @@ const projects = [
   {
     name: "Artisan Beverages Studio Landing Page",
     description: "Web-based platform for introducing artisan beverages.",
-    tags: [{ name: "html", color: "blue-text-gradient" }, { name: "Javascript", color: "blue-text-gradient" }],
+    tags: [
+      { name: "html", color: "blue-text-gradient" },
+      { name: "Javascript", color: "blue-text-gradient" },
+    ],
     image: project1,
     source_code_link: "https://github.com/asabrightzzz/homepage-abs",
     category: "tech",
@@ -99,7 +102,10 @@ const projects = [
   {
     name: "Kelolaku",
     description: "Kelolaku is a Mobile App for personal finance management.",
-    tags: [{ name: "flutter", color: "blue-text-gradient" }, { name: "SQlite", color: "blue-text-gradient" }],
+    tags: [
+      { name: "flutter", color: "blue-text-gradient" },
+      { name: "SQlite", color: "blue-text-gradient" },
+    ],
     image: kelolaku,
     source_code_link: "https://github.com/asabrightzzz/KelolaKu",
     category: "tech",
@@ -107,25 +113,40 @@ const projects = [
   {
     name: "Pillo Hotel Booking System",
     description: "An Admin panel for booking hotel rooms.",
-    tags: [{ name: "Laravel", color: "blue-text-gradient" }, { name: "Mysql", color: "blue-text-gradient" }],
+    tags: [
+      { name: "Laravel", color: "blue-text-gradient" },
+      { name: "Mysql", color: "blue-text-gradient" },
+    ],
     image: gambar4,
-    source_code_link: "https://drive.google.com/drive/folders/1DvjEmFAI3ZfFiapze2tuKT-_4y7PYyQ-?usp=drive_link",
+    source_code_link:
+      "https://drive.google.com/drive/folders/1DvjEmFAI3ZfFiapze2tuKT-_4y7PYyQ-?usp=drive_link",
     category: "tech",
   },
   {
     name: "Metschoo Bank",
     description: "A Admin Dashboard for managing financial transactions.",
-    tags: [{ name: "react js", color: "blue-text-gradient" }, { name: "PostgreSQL", color: "blue-text-gradient" }, { name: "Express.js", color: "blue-text-gradient" }, { name: "Supabase", color: "blue-text-gradient" }],
+    tags: [
+      { name: "react js", color: "blue-text-gradient" },
+      { name: "PostgreSQL", color: "blue-text-gradient" },
+      { name: "Express.js", color: "blue-text-gradient" },
+      { name: "Supabase", color: "blue-text-gradient" },
+    ],
     image: metbank,
-    source_code_link: "https://drive.google.com/drive/folders/1YhmO9ww6QNQLQBEUcd1auHdQZtAZEX5u?usp=drive_link",
+    source_code_link:
+      "https://drive.google.com/drive/folders/1YhmO9ww6QNQLQBEUcd1auHdQZtAZEX5u?usp=drive_link",
     category: "tech",
   },
   {
     name: "Website SMK Pariwisata Metland",
     description: "A website for showcasing the SMK Pariwisata Metland school.",
-    tags: [{ name: "React.js", color: "blue-text-gradient" }, { name: "Laravel", color: "blue-text-gradient" }, { name: "Tailwind CSS", color: "blue-text-gradient" }],
+    tags: [
+      { name: "React.js", color: "blue-text-gradient" },
+      { name: "Laravel", color: "blue-text-gradient" },
+      { name: "Tailwind CSS", color: "blue-text-gradient" },
+    ],
     image: webmetlen,
-    source_code_link: "https://drive.google.com/drive/folders/1lkfnu1PJYw_cA40OGeiaVXq4Ofc9qgde?usp=drive_link",
+    source_code_link:
+      "https://drive.google.com/drive/folders/1lkfnu1PJYw_cA40OGeiaVXq4Ofc9qgde?usp=drive_link",
     category: "tech",
   },
   {
@@ -133,15 +154,22 @@ const projects = [
     description: "A UI/UX design project for the Learning Monitoring Student.",
     tags: [{ name: "Figma", color: "blue-text-gradient" }],
     image: miles,
-    source_code_link: "https://drive.google.com/drive/folders/1nQqbpaAk5VgK8DiQHlP_Bd44TxiSvMDZ?usp=drive_link",
+    source_code_link:
+      "https://drive.google.com/drive/folders/1nQqbpaAk5VgK8DiQHlP_Bd44TxiSvMDZ?usp=drive_link",
     category: "tech",
   },
   {
     name: "Website OSIS & MPK SMK Pariwisata Metland",
-    description: "A website for showcasing the OSIS and MPK activities at SMK Pariwisata Metland.",
-    tags: [{ name: "Vue.js", color: "blue-text-gradient" }, { name: "Laravel", color: "blue-text-gradient" }, { name: "Tailwind CSS", color: "blue-text-gradient" }],
+    description:
+      "A website for showcasing the OSIS and MPK activities at SMK Pariwisata Metland.",
+    tags: [
+      { name: "Vue.js", color: "blue-text-gradient" },
+      { name: "Laravel", color: "blue-text-gradient" },
+      { name: "Tailwind CSS", color: "blue-text-gradient" },
+    ],
     image: ospek,
-    source_code_link: "https://drive.google.com/drive/folders/1LOwPU-FSlJ5Tr1iGPKh5gUdG1wI7SeYh?usp=drive_link",
+    source_code_link:
+      "https://drive.google.com/drive/folders/1LOwPU-FSlJ5Tr1iGPKh5gUdG1wI7SeYh?usp=drive_link",
     category: "tech",
   },
   {
@@ -149,56 +177,63 @@ const projects = [
     description: "A series of digital artworks inspired by river and ocean.",
     tags: [{ name: "OCs", color: "pink-text-gradient" }],
     image: river,
-    source_code_link: "https://www.instagram.com/p/CwfoNImRJ4e/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    category: "creative",
+    source_code_link:
+      "https://www.instagram.com/p/CwfoNImRJ4e/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    category: "art",
   },
   {
     name: "Kaiser",
     description: "A series form Blue Lock.",
     tags: [{ name: "BlueLock", color: "pink-text-gradient" }],
     image: kaiser,
-    source_code_link: "https://www.instagram.com/p/CuSBoNzvV2V/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    category: "creative",
+    source_code_link:
+      "https://www.instagram.com/p/CuSBoNzvV2V/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    category: "art",
   },
   {
     name: "Merdeka",
     description: "Artwork inspired by the Indonesian independence movement.",
     tags: [{ name: "Indonesia", color: "pink-text-gradient" }],
     image: merdeka,
-    source_code_link: "https://www.instagram.com/p/Cv2cGSyxp40/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    category: "creative",
+    source_code_link:
+      "https://www.instagram.com/p/Cv2cGSyxp40/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    category: "art",
   },
   {
     name: "suisei",
     description: "Artwork inspired by Hoshimachi Suisei.",
     tags: [{ name: "HololiveJP", color: "pink-text-gradient" }],
     image: suisei,
-    source_code_link: "https://www.instagram.com/p/C8kJMhwyUEa/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    category: "creative",
+    source_code_link:
+      "https://www.instagram.com/p/C8kJMhwyUEa/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    category: "art",
   },
   {
     name: "wirth",
     description: "Fanart of Wirth Madl from Mashle.",
     tags: [{ name: "Mashle", color: "pink-text-gradient" }],
     image: wirth,
-    source_code_link: "https://www.instagram.com/p/C41v-DwxP7T/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    category: "creative",
+    source_code_link:
+      "https://www.instagram.com/p/C41v-DwxP7T/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    category: "art",
   },
   {
     name: "Nanami",
     description: "Fanart of Nanami Kento from Jujutsu Kaisen.",
     tags: [{ name: "JJK", color: "pink-text-gradient" }],
     image: nanami,
-    source_code_link: "https://www.instagram.com/p/CfCG2OWPoGh/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    category: "creative",
+    source_code_link:
+      "https://www.instagram.com/p/CfCG2OWPoGh/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    category: "art",
   },
   {
     name: "Leon",
     description: "Fanart of Leon from Resident Evil.",
     tags: [{ name: "RE", color: "pink-text-gradient" }],
     image: leon,
-    source_code_link: "https://www.instagram.com/p/DYALAngD7xD/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
-    category: "creative",
+    source_code_link:
+      "https://www.instagram.com/p/DYALAngD7xD/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+    category: "art",
   },
   {
     name: "Instrumental",
@@ -237,15 +272,15 @@ const technologyStacks = [
   { name: "PosgreSQL", icon: posgresql, category: "tech" },
   { name: "Arduino", icon: arduino, category: "tech" },
 
-  // CREATIVE
-  { name: "Medibang Paint", icon: medibang, category: "creative" },
-  { name: "Clip Studio Paint", icon: csp, category: "creative" },
-  { name: "Figma", icon: figma, category: "creative" },
-  
+  // ART
+  { name: "Medibang Paint", icon: medibang, category: "art" },
+  { name: "Clip Studio Paint", icon: csp, category: "art" },
+  { name: "Figma", icon: figma, category: "art" },
+
   // MUSIC
   { name: "FL Studio", icon: fl, category: "music" },
   { name: "Bandlab", icon: bandlab, category: "music" },
-  
+
   // GAME
   { name: "Godot", icon: godot, category: "game" },
   { name: "Unity", icon: unity, category: "game" },
@@ -254,27 +289,33 @@ const technologyStacks = [
 const documentations = [
   {
     title: "UI/UX Design Competition LP31 Depok 2025",
-    caption: "Presentation and documentation of the UI/UX design competition event for national vocational school/high school students.",
+    caption:
+      "Presentation and documentation of the UI/UX design competition event for national vocational school/high school students.",
     image: docs1,
   },
   {
     title: "Inauguration of the 2025 Organization Chair",
-    caption: "Documentation of the inauguration activities of the heads of various organizations with me as the head of ITEC (Information Technology Engineering Club).",
+    caption:
+      "Documentation of the inauguration activities of the heads of various organizations with me as the head of ITEC (Information Technology Engineering Club).",
     image: ketua,
   },
-    {
+  {
     title: "Event Kerennya Indonesiaku 2025",
-    caption: "Presentation introducing the PPLG (Pengembangan Perangkat Lunak & Gim) major to the general public.",
+    caption:
+      "Presentation introducing the PPLG (Pengembangan Perangkat Lunak & Gim) major to the general public.",
     image: pubspik,
-  },  
+  },
   {
     title: "BinLatSAR Activities in 2025",
-    caption: "Basic Training is a mandatory activity for all new students. As a committee member and support member, there are many obligations to fulfill.",
+    caption:
+      "Basic Training is a mandatory activity for all new students. As a committee member and support member, there are many obligations to fulfill.",
     image: kemblok,
   },
   {
-    title: "Group photo with the 1st Winner of the UI/UX Design Trilogi Competition",
-    caption: "Documentation of the 1st place winner of the UI/UX Design Trilogi Competition.",
+    title:
+      "Group photo with the 1st Winner of the UI/UX Design Trilogi Competition",
+    caption:
+      "Documentation of the 1st place winner of the UI/UX Design Trilogi Competition.",
     image: juara1,
   },
   {
@@ -284,12 +325,14 @@ const documentations = [
   },
   {
     title: "being a judge of D&D Competition",
-    caption: "getting the appreciation certificate for being a judge of D&D Competition.",
+    caption:
+      "getting the appreciation certificate for being a judge of D&D Competition.",
     image: dnd,
   },
   {
     title: "winning the 3rd place of the website development competition",
-    caption: "Documentation of winning the 3rd place of the website development competition at SMK Pariwisata Metland.",
+    caption:
+      "Documentation of winning the 3rd place of the website development competition at SMK Pariwisata Metland.",
     image: menang,
   },
   {
@@ -304,7 +347,8 @@ const documentations = [
   },
   {
     title: "ITEC organization Comittee",
-    caption: "Documentation of committee and support member of ITEC organization.",
+    caption:
+      "Documentation of committee and support member of ITEC organization.",
     image: pengurus,
   },
   {
@@ -316,15 +360,30 @@ const documentations = [
 
 const certificates = [
   { name: "1st Place UI/UX Design Trilogi Competition", image: cert1 },
-  { name: "2nd Place UI/UX Design Jendral Achmad Yani University Competition", image: cert2 },
-  { name: "3rd Place Website Development SMK Pariwisata Metland Competition", image: cert3},
-  { name: "Appreciation Certificate of being a part of the Organization", image: certmpk},
-  { name: "Appreciation Certificate as a judge of D&D Competition", image: dndcert},
-  { name: "Linguistic Skills Certificate among class peers", image: linguisticcert},
-  { name: "Interpersonal Skills Certificate among class peers", image: interpersonacert},
+  {
+    name: "2nd Place UI/UX Design Jendral Achmad Yani University Competition",
+    image: cert2,
+  },
+  {
+    name: "3rd Place Website Development SMK Pariwisata Metland Competition",
+    image: cert3,
+  },
+  {
+    name: "Appreciation Certificate of being a part of the Organization",
+    image: certmpk,
+  },
+  {
+    name: "Appreciation Certificate as a judge of D&D Competition",
+    image: dndcert,
+  },
+  {
+    name: "Linguistic Skills Certificate among class peers",
+    image: linguisticcert,
+  },
+  {
+    name: "Interpersonal Skills Certificate among class peers",
+    image: interpersonacert,
+  },
 ];
 
-
-
-
-export {projects, technologyStacks, documentations, certificates };
+export { projects, technologyStacks, documentations, certificates };
