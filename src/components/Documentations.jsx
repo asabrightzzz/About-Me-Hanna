@@ -218,7 +218,7 @@ const Documentations = () => {
             ].map((c) => (
               <span key={c} className={`absolute h-2 w-2 bg-white ${c}`} />
             ))}
-            <span className="absolute -top-7 left-0 bg-white px-2 py-0.5 font-mono text-[10px] var">
+            <span className="absolute -top-7 left-0 bg-white px-2 py-0.5 font-mono text-[10px] text-[color:var(--c-base)]">
               FIG. {pad(active + 1)}
             </span>
           </div>

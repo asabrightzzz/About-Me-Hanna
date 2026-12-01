@@ -160,7 +160,7 @@ const Wall = ({ items, onClose }) => {
 
   const it = sel !== null ? items[sel] : null;
   const chip =
-    "bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider var";
+    "bg-white px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[color:var(--c-base)]";
 
   return (
     <Portal>

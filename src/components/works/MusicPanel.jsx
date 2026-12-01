@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaPlay, FaPause, FaStepBackward, FaStepForward } from "react-icons/fa";
 import { Modal, TagChips, hostLabel } from "../ui";
+import { Pagination, usePaged } from "./Pagination";
 
 const fmt = (s) => {
   if (s == null || !isFinite(s)) return "--:--";
@@ -27,6 +28,7 @@ const MusicPanel = ({ items }) => {
   const [durs, setDurs] = useState({});
   const [err, setErr] = useState("");
   const [open, setOpen] = useState(null);
+  const pg = usePaged(items, 8);
   curRef.current = cur;
 
   useEffect(() => {
@@ -92,7 +94,8 @@ const MusicPanel = ({ items }) => {
   return (
     <>
       <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
-        {items.map((it, i) => {
+        {pg.slice.map((it, j) => {
+          const i = pg.offset + j;
           const isCur = cur === i;
           return (
             <motion.div
@@ -141,6 +144,7 @@ const MusicPanel = ({ items }) => {
           );
         })}
       </div>
+      <Pagination {...pg} />
 
       {err && <p className="mt-6 font-mono text-[11px] text-[#ff6b4a]">// {err}</p>}
 

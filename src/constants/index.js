@@ -97,6 +97,7 @@ const projects = [
     description: "A website for showcasing the Raapid Barbershop & Coffee business.",
     tags: [
       { name: "next.js", color: "blue-text-gradient" },
+      { name: "PostgreSQL", color: "blue-text-gradient" },
     ],
     image: raapid,
     source_code_link:
@@ -119,8 +120,9 @@ const projects = [
     description: "Inventory management system for IT departments.",
     tags: [
       { name: "Flutter", color: "blue-text-gradient" },
-      { name: "PosgreSQL", color: "blue-text-gradient" },
+      { name: "PostgreSQL", color: "blue-text-gradient" },
       { name: "Express.js", color: "blue-text-gradient" },
+      { name: "Rest API", color: "blue-text-gradient" },
     ],
     image: invera,
     source_code_link:
@@ -134,6 +136,7 @@ const projects = [
       { name: "React.js", color: "blue-text-gradient" },
       { name: "Laravel", color: "blue-text-gradient" },
       { name: "Tailwind CSS", color: "blue-text-gradient" },
+      { name: "Rest API", color: "blue-text-gradient" },
     ],
     image: webmetlen,
     source_code_link:
@@ -275,6 +278,16 @@ const projects = [
       "https://www.instagram.com/p/DYALAngD7xD/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
     category: "art",
   },
+
+  //game
+  //   {
+  //   name: 'Josjis',
+  //   description: "adventure game where you explore a mysterious world filled with puzzles and challenges.",
+  //   tags: [{ name: "rpg", color: "green-text-gradient" }],
+  //   image: river,
+  //   source_code_link: "#",
+  //   category: "game",
+  // },
   
   //music
   {
@@ -290,7 +303,7 @@ const projects = [
     name: "Love on the Wrong Path",
     description: "Sometimes, love finds you in the most unexpected places.",
     tags: [{ name: "Ballad", color: "blue-text-gradient" }],
-    image: music,
+    image: river,
     audioSrc: track2,
     source_code_link: "https://soundcloud.com/",
     category: "music",

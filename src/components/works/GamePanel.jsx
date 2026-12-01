@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Modal, Gallery, TagChips, hostLabel } from "../ui";
+import { Pagination, usePaged } from "./Pagination";
 
 // Storefront-style: auto-rotating featured capsule + info rail, then the full capsule grid.
 const GamePanel = ({ items }) => {
   const [f, setF] = useState(0);
   const [hover, setHover] = useState(false);
   const [open, setOpen] = useState(null);
+  const pg = usePaged(items, 6);
   const cur = items[f] || items[0];
   const p = open !== null ? items[open] : null;
 
@@ -103,7 +105,7 @@ const GamePanel = ({ items }) => {
 
       <p className="mb-4 mt-10 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-dim)]">All games</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((it, i) => (
+        {pg.slice.map((it, j) => { const i = pg.offset + j; return (
           <motion.button
             key={it.name + i}
             initial={{ opacity: 0, y: 24 }}
@@ -121,8 +123,9 @@ const GamePanel = ({ items }) => {
               <span className="font-mono text-[9px] uppercase tracking-wider text-white/60">{it.tags?.map((t) => t.name).join(" · ")}</span>
             </div>
           </motion.button>
-        ))}
+        ); })}
       </div>
+      <Pagination {...pg} />
 
       <Modal open={!!p} onClose={() => setOpen(null)} className="max-w-6xl">
         {p && (
